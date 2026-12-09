@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="mikoverr's studio — студия разработки коммерческих IT-проектов из разных сфер. Адаптивный сайт с базовым JavaScript-слоем.">
+    <title>mikoverr's studio — Студия коммерческой IT-разработки</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body class="site-body">
+    <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+        <div class="site-header__container">
+            <a href="index.html" class="site-header__logo" aria-label="mikoverr's studio Главная">
+                <span class="site-header__logo-icon">MS</span>
+                <span class="site-header__logo-text">mikoverr's studio</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Основное меню">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item"><a href="index.html" class="site-nav__link site-nav__link--active"
+                            aria-current="page">Главная</a></li>
+                    <li class="site-nav__item"><a href="catalog.html" class="site-nav__link">Каталог решений</a></li>
+                    <li class="site-nav__item"><a href="product.html" class="site-nav__link">Кейс дня</a></li>
+                    <li class="site-nav__item"><a href="order.html" class="site-nav__link">Оставить бриф</a></li>
+                    <li class="site-nav__item"><a href="contacts.html" class="site-nav__link">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <div class="site-header__actions">
+                <a href="index.html#popular" class="button button--secondary site-header__btn">Популярные решения</a>
+                <a href="order.html" class="button button--primary site-header__btn">Заказать проект</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="main-content">
+        <section class="hero-banner">
+            <div class="hero-banner__inner">
+                <div class="hero-banner__content">
+                    <span class="badge badge--primary hero-banner__badge">Full-Cycle IT Development</span>
+                    <h1 class="hero-banner__title">Разрабатываем коммерческие IT-продукты под ключ</h1>
+                    <p class="hero-banner__description">
+                        Создаём масштабируемые веб-платформы, мобильные приложения, корпоративные системы и сервисы
+                        автоматизации для бизнеса из разных отраслей.
+                    </p>
+                    <div class="hero-banner__buttons">
+                        <a href="catalog.html" class="button button--primary button--large">Каталог решений</a>
+                        <a href="#advantages" class="button button--outline button--large">Преимущества студии</a>
+                    </div>
+                </div>
+
+                <div class="hero-banner__media">
+                    <div class="hero-banner__card-preview">
+                        <picture>
+                            <source media="(min-width: 1024px)" srcset="images/hero-desktop.svg">
+                            <source media="(min-width: 768px)" srcset="images/hero-tablet.svg">
+                            <img src="images/hero-mobile.svg"
+                                alt="Интерфейс и архитектура коммерческого IT-продукта mikoverr's studio" width="600"
+                                height="400" class="hero-banner__image"
+                                onerror="this.src='https://placehold.co/600x400/1e1f20/8ab4f8?text=mikoverr%27s+studio'">
+                        </picture>
+                        <div class="hero-banner__floating-tag">MVP от 3 недель</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block" aria-labelledby="js-check-title">
+            <div class="section-container">
+                <div class="js-check__box">
+                    <h2 id="js-check-title">Диагностика JavaScript-слоя (ПЗ №15)</h2>
+                    <p class="js-message" aria-live="polite">JavaScript пока не выполнился.</p>
+                    <pre class="product-output"></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="advantages" class="features section-block">
+            <div class="section-container">
+                <header class="section-header">
+                    <span class="section-header__subtitle">Подход к работе</span>
+                    <h2 class="section-header__title">Преимущества mikoverr's studio</h2>
+                </header>
+
+                <div class="features__grid">
+                    <article class="feature-item">
+                        <div class="feature-item__icon-wrapper" aria-hidden="true">
+                            <span class="feature-item__icon">⚙️</span>
+                        </div>
+                        <h3 class="feature-item__title">Архитектура под рост</h3>
+                        <p class="feature-item__text">Проектируем модульные сервисы с чистым кодом и документированным
+                            API под высокие нагрузки.</p>
+                    </article>
+
+                    <article class="feature-item">
+                        <div class="feature-item__icon-wrapper" aria-hidden="true">
+                            <span class="feature-item__icon">📊</span>
+                        </div>
+                        <h3 class="feature-item__title">Прозрачные спринты</h3>
+                        <p class="feature-item__text">Регулярные демонстрации прогресса, фиксированные этапы и понятная
+                            оценка трудозатрат.</p>
+                    </article>
+
+                    <article class="feature-item">
+                        <div class="feature-item__icon-wrapper" aria-hidden="true">
+                            <span class="feature-item__icon">🌐</span>
+                        </div>
+                        <h3 class="feature-item__title">Разные предметные сферы</h3>
+                        <p class="feature-item__text">Реализуем проекты для e-commerce, финтеха, логистики, образования
+                            и внутренней автоматизации.</p>
+                    </article>
+
+                    <article class="feature-item">
+                        <div class="feature-item__icon-wrapper" aria-hidden="true">
+                            <span class="feature-item__icon">🛠️</span>
+                        </div>
+                        <h3 class="feature-item__title">SLA и развитие продукта</h3>
+                        <p class="feature-item__text">Сопровождаем продукты после релиза, настраиваем мониторинг и
+                            поэтапно внедряем новые функции.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="popular" class="popular-products section-block section-block--alt">
+            <div class="section-container">
+                <header class="section-header">
+                    <span class="section-header__subtitle">Востребованные направления</span>
+                    <h2 class="section-header__title">Популярные IT-решения</h2>
+                    <p class="section-header__desc">Готовые архитектурные базы и кастомная разработка под задачи
+                        бизнеса.</p>
+                </header>
+
+                <div class="cards-grid">
+                    <article class="product-card product-card--hit">
+                        <span class="product-card__badge product-card__badge--hit">Хит спроса</span>
+                        <div class="product-card__image-box">
+                            <img src="images/web-platform-640.svg"
+                                srcset="images/web-platform-480.svg 480w, images/web-platform-640.svg 640w, images/web-platform-960.svg 960w"
+                                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                                alt="Коммерческая B2B/B2C веб-платформа и личный кабинет" width="640" height="480"
+                                loading="lazy" class="product-card__img"
+                                onerror="this.removeAttribute('srcset'); this.src='https://placehold.co/400x300/282a2c/8ab4f8?text=Web+Platform'">
+                        </div>
+                        <div class="product-card__body">
+                            <span class="product-card__category">Веб-разработка</span>
+                            <h3 class="product-card__title">B2B / B2C Веб-платформа и кабинет</h3>
+                            <p class="product-card__description">Каталог услуг/товаров, личные кабинеты, разграничение
+                                ролей, оплата и интеграции.</p>
+                            <div class="product-card__footer">
+                                <div class="product-card__pricing">
+                                    <span class="product-card__price">от 280 000 ₽</span>
+                                    <span class="product-card__old-price">от 320 000 ₽</span>
+                                </div>
+                                <a href="product.html" class="button button--primary product-card__button">Подробнее</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card product-card--sale">
+                        <span class="product-card__badge product-card__badge--sale">Скидка -15%</span>
+                        <div class="product-card__image-box">
+                            <img src="images/crm-erp.svg" alt="CRM и ERP система корпоративного учёта" width="640"
+                                height="480" loading="lazy" class="product-card__img"
+                                onerror="this.src='https://placehold.co/400x300/282a2c/f28b82?text=CRM+%26+ERP'">
+                        </div>
+                        <div class="product-card__body">
+                            <span class="product-card__category">Корпоративные системы</span>
+                            <h3 class="product-card__title">CRM / ERP и автоматизация учёта</h3>
+                            <p class="product-card__description">Управление заявками, складской и финансовый учёт,
+                                аналитические дашборды и отчёты.</p>
+                            <div class="product-card__footer">
+                                <div class="product-card__pricing">
+                                    <span class="product-card__price">от 340 000 ₽</span>
+                                    <span class="product-card__old-price">от 400 000 ₽</span>
+                                </div>
+                                <a href="product.html" class="button button--primary product-card__button">Подробнее</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card product-card--new">
+                        <span class="product-card__badge product-card__badge--new">Новинка</span>
+                        <div class="product-card__image-box">
+                            <img src="images/mobile-app.svg" alt="Мобильное приложение для клиентов и курьеров"
+                                width="640" height="480" loading="lazy" class="product-card__img"
+                                onerror="this.src='https://placehold.co/400x300/282a2c/81c995?text=Mobile+App'">
+                        </div>
+                        <div class="product-card__body">
+                            <span class="product-card__category">Мобильные приложения</span>
+                            <h3 class="product-card__title">Мобильное приложение клиентов и курьеров</h3>
+                            <p class="product-card__description">Push-уведомления, трекинг заказов, геолокация и
+                                синхронизация данных с серверным API.</p>
+                            <div class="product-card__footer">
+                                <div class="product-card__pricing">
+                                    <span class="product-card__price">от 390 000 ₽</span>
+                                </div>
+                                <a href="product.html" class="button button--primary product-card__button">Подробнее</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="section-actions">
+                    <a href="catalog.html" class="button button--outline button--large">Смотреть все решения в каталоге
+                        →</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacts" class="about-section section-block">
+            <div class="section-container">
+                <div class="banner-cta">
+                    <div class="banner-cta__content">
+                        <h2 class="banner-cta__title">Обсудим ваш коммерческий IT-проект?</h2>
+                        <p class="banner-cta__text">Опишите задачу в брифе — поможем определить архитектуру, состав
+                            команды, сроки и бюджет.</p>
+                        <div class="banner-cta__buttons">
+                            <a href="order.html" class="button button--primary">Заполнить бриф</a>
+                            <a href="contacts.html" class="button button--secondary">Контакты студии</a>
+                        </div>
+                    </div>
+
+                    <div class="banner-cta__info-badge">
+                        <span class="banner-cta__number">35+</span>
+                        <span class="banner-cta__label">запущенных IT-проектов</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__container">
+            <div class="site-footer__col">
+                <a href="index.html" class="site-footer__logo"><span>MS</span> mikoverr's studio</a>
+                <p class="site-footer__about">Студия разработки коммерческих IT-проектов из разных сфер. Проект КР №4.
+                </p>
+                <p class="site-footer__copyright">&copy; 2026 mikoverr's studio. Все права защищены.</p>
+            </div>
+
+            <div class="site-footer__col">
+                <h2 class="site-footer__title">Навигация</h2>
+                <ul class="site-footer__links">
+                    <li><a href="index.html" class="site-footer__link">Главная</a></li>
+                    <li><a href="catalog.html" class="site-footer__link">Каталог решений</a></li>
+                    <li><a href="product.html" class="site-footer__link">Кейс дня</a></li>
+                    <li><a href="order.html" class="site-footer__link">Оставить бриф</a></li>
+                    <li><a href="contacts.html" class="site-footer__link">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="site-footer__col">
+                <h2 class="site-footer__title">Якорные ссылки</h2>
+                <ul class="site-footer__links">
+                    <li><a href="index.html#advantages" class="site-footer__link">Преимущества студии</a></li>
+                    <li><a href="index.html#popular" class="site-footer__link">Популярные решения</a></li>
+                    <li><a href="index.html#contacts" class="site-footer__link">Связаться с нами</a></li>
+                </ul>
+            </div>
+
+            <div class="site-footer__col">
+                <h2 class="site-footer__title">Контакты</h2>
+                <address class="site-footer__contacts">
+                    <p><a href="tel:+79990000000" class="site-footer__link">+7 (999) 000-00-00</a></p>
+                    <p><a href="mailto:hello@mikoverr.studio" class="site-footer__link">hello@mikoverr.studio</a></p>
+                    <p>г. Москва, технопарк «Индустриальный»</p>
+                </address>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="button-to-top" id="btnToTop" aria-label="Вернуться наверх страницы">↑</a>
+</body>
+
+</html>

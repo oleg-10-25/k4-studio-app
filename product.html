@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="B2B / B2C Веб-платформа от mikoverr's studio — сравнение пакетов, сроки и быстрая заявка.">
+    <title>Кейс и пакеты: Веб-платформа — mikoverr's studio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body class="site-body">
+    <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+        <div class="site-header__container">
+            <a href="index.html" class="site-header__logo" aria-label="mikoverr's studio Главная">
+                <span class="site-header__logo-icon">MS</span>
+                <span class="site-header__logo-text">mikoverr's studio</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Основное меню">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item"><a href="index.html" class="site-nav__link">Главная</a></li>
+                    <li class="site-nav__item"><a href="catalog.html" class="site-nav__link">Каталог решений</a></li>
+                    <li class="site-nav__item"><a href="product.html" class="site-nav__link site-nav__link--active"
+                            aria-current="page">Кейс дня</a></li>
+                    <li class="site-nav__item"><a href="order.html" class="site-nav__link">Оставить бриф</a></li>
+                    <li class="site-nav__item"><a href="contacts.html" class="site-nav__link">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <div class="site-header__actions">
+                <a href="order.html" class="button button--primary site-header__btn">Оставить бриф</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="main-content">
+        <section class="page-intro section-container">
+            <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                <ol class="breadcrumbs__list">
+                    <li class="breadcrumbs__item"><a href="index.html" class="breadcrumbs__link">Главная</a></li>
+                    <li class="breadcrumbs__item"><a href="catalog.html" class="breadcrumbs__link">Каталог решений</a>
+                    </li>
+                    <li class="breadcrumbs__item" aria-current="page">B2B / B2C Веб-платформа</li>
+                </ol>
+            </nav>
+        </section>
+
+        <section class="product-view section-container">
+            <div class="product-view__gallery">
+                <div class="product-view__image-container">
+                    <img src="images/web-platform-big.svg" alt="Архитектура B2B и B2C веб-платформы mikoverr's studio"
+                        width="600" height="450" class="product-view__main-img"
+                        onerror="this.src='https://placehold.co/600x450/282a2c/8ab4f8?text=Web+Platform+Architecture'">
+                    <span class="badge badge--success product-view__stock-badge">✓ Доступно к запуску (старт за 5
+                        дней)</span>
+                </div>
+            </div>
+
+            <div class="product-view__info">
+                <div class="product-view__meta">
+                    <span class="product-view__sku">Код решения: MS-WEB-024</span>
+                    <span class="product-view__rating">★ 4.9 (24 коммерческих внедрения)</span>
+                </div>
+                <h1 class="product-view__title">B2B / B2C Веб-платформа и личный кабинет</h1>
+                <p class="product-view__lead">
+                    Полноценное веб-приложение для продаж, бронирования и клиентского самообслуживания с ролевой моделью
+                    доступа и интеграциями по REST API.
+                </p>
+
+                <div class="product-view__pricing-box">
+                    <div class="product-view__price-wrap">
+                        <span class="product-view__current-price">от 280 000 ₽</span>
+                        <span class="product-view__old-price">от 320 000 ₽</span>
+                        <span class="badge badge--danger product-view__economy">Выгода до 40 000 ₽</span>
+                    </div>
+                    <p class="product-view__credit-hint">Поэтапная оплата по спринтам или фиксированный бюджет по ТЗ</p>
+                </div>
+
+                <div class="product-view__actions">
+                    <a href="order.html" class="button button--primary button--large">Перейти к брифу</a>
+                    <button type="button" class="button button--secondary button--large" id="openModalBtn">Быстрая
+                        заявка в 1 клик</button>
+                </div>
+
+                <ul class="product-view__perks">
+                    <li>Запуск MVP от 3 недель по гибкой методологии</li>
+                    <li>Передача исходного кода и прав на репозиторий заказчику</li>
+                    <li>Техническая поддержка и гарантия на выполненные работы</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-specs section-container section-block">
+            <header class="section-header">
+                <h2 class="section-header__title">Сравнение пакетов реализации</h2>
+                <p class="section-header__desc">Выберите объём функциональности под текущую стадию коммерческого проекта
+                </p>
+            </header>
+
+            <div class="table-responsive table-wrapper">
+                <table class="specs-table">
+                    <caption class="specs-table__caption">Таблица 1. Сравнительные параметры пакетов разработки
+                        веб-платформы</caption>
+                    <thead class="specs-table__head">
+                        <tr>
+                            <th scope="col" class="specs-table__th">Параметр / Критерий</th>
+                            <th scope="col" class="specs-table__th">MVP Start</th>
+                            <th scope="col" class="specs-table__th specs-table__th--highlight">Business Pro
+                                (Рекомендуемый)</th>
+                            <th scope="col" class="specs-table__th">Enterprise Custom</th>
+                        </tr>
+                    </thead>
+                    <tbody class="specs-table__body">
+                        <tr>
+                            <th scope="row" class="specs-table__row-header">Срок реализации</th>
+                            <td>от 3 недель</td>
+                            <td class="specs-table__td--highlight">от 6 недель</td>
+                            <td>от 10 недель</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="specs-table__row-header">Интерфейс и дизайн-система</th>
+                            <td>Адаптивный UI по базовой теме</td>
+                            <td class="specs-table__td--highlight">Кастомный дизайн-кит + доступность A11y</td>
+                            <td>Индивидуальная дизайн-система и брендинг</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="specs-table__row-header">Личные кабинеты и роли</th>
+                            <td>Клиент + администратор</td>
+                            <td class="specs-table__td--highlight">Мультиролевой доступ + история заявок</td>
+                            <td>Гибкая RBAC-модель и филиальная сеть</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="specs-table__row-header">Интеграции и API</th>
+                            <td>Форма заявок + базовый REST API</td>
+                            <td class="specs-table__td--highlight">CRM, платежи/уведомления, webhooks</td>
+                            <td>1С/ERP, внешние микросервисы, SSO</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="specs-table__row-header">Пост-релизная поддержка</th>
+                            <td>14 дней гарантии</td>
+                            <td class="specs-table__td--highlight">30 дней поддержки в комплекте</td>
+                            <td>Выделенный SLA-пакет до 12 месяцев</td>
+                        </tr>
+                        <tr class="specs-table__row-price">
+                            <th scope="row" class="specs-table__row-header">Ориентировочный бюджет</th>
+                            <td>от 180 000 ₽</td>
+                            <td class="specs-table__td--highlight"><strong>от 280 000 ₽</strong></td>
+                            <td>от 520 000 ₽</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="fastOrderDialog" class="modal-dialog" aria-labelledby="fastOrderTitle">
+        <div class="modal-dialog__container">
+            <header class="modal-dialog__header">
+                <h2 class="modal-dialog__title" id="fastOrderTitle">Быстрая заявка в 1 клик</h2>
+                <button type="button" class="modal-dialog__close" id="closeModalBtn"
+                    aria-label="Закрыть модальное окно">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </header>
+            <div class="modal-dialog__body">
+                <p class="modal-dialog__desc">Оставьте контактные данные — руководитель проекта mikoverr's studio
+                    свяжется с вами для уточнения задачи.</p>
+                <form id="fastOrderForm" class="modal-dialog__form">
+                    <div class="form-group">
+                        <label for="fastName" class="form-label">Ваше имя <span class="required-star">*</span></label>
+                        <input type="text" id="fastName" name="customer_name" class="form-input" placeholder="Александр"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fastPhone" class="form-label">Номер телефона <span
+                                class="required-star">*</span></label>
+                        <input type="tel" id="fastPhone" name="customer_phone" class="form-input"
+                            placeholder="+7 (999) 000-00-00" required>
+                    </div>
+                    <div class="form-group form-group--checkbox">
+                        <label for="fastAgree" class="form-checkbox-label">
+                            <input type="checkbox" id="fastAgree" name="agreement" required checked>
+                            <span>Согласен на обработку персональных данных</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="button button--primary button--block">Подтвердить заявку</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+
+    <footer class="site-footer">
+        <div class="site-footer__container">
+            <div class="site-footer__col">
+                <a href="index.html" class="site-footer__logo"><span>MS</span> mikoverr's studio</a>
+                <p class="site-footer__about">Студия разработки коммерческих IT-проектов из разных сфер. Проект КР №4.
+                </p>
+                <p class="site-footer__copyright">&copy; 2026 mikoverr's studio. Все права защищены.</p>
+            </div>
+
+            <div class="site-footer__col">
+                <h2 class="site-footer__title">Навигация</h2>
+                <ul class="site-footer__links">
+                    <li><a href="index.html" class="site-footer__link">Главная</a></li>
+                    <li><a href="catalog.html" class="site-footer__link">Каталог решений</a></li>
+                    <li><a href="product.html" class="site-footer__link">Кейс дня</a></li>
+                    <li><a href="order.html" class="site-footer__link">Оставить бриф</a></li>
+                    <li><a href="contacts.html" class="site-footer__link">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="site-footer__col">
+                <h2 class="site-footer__title">Якорные ссылки</h2>
+                <ul class="site-footer__links">
+                    <li><a href="index.html#advantages" class="site-footer__link">Преимущества</a></li>
+                    <li><a href="index.html#popular" class="site-footer__link">Популярные решения</a></li>
+                    <li><a href="index.html#contacts" class="site-footer__link">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="site-footer__col">
+                <h2 class="site-footer__title">Контакты</h2>
+                <address class="site-footer__contacts">
+                    <p><a href="tel:+79990000000" class="site-footer__link">+7 (999) 000-00-00</a></p>
+                    <p><a href="mailto:hello@mikoverr.studio" class="site-footer__link">hello@mikoverr.studio</a></p>
+                </address>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="button-to-top" id="btnToTop" aria-label="Наверх">↑</a>
+</body>
+
+</html>

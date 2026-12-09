@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Адаптивный каталог коммерческих IT-решений студии mikoverr's studio.">
+    <title>Каталог решений — mikoverr's studio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body class="site-body">
+    <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+        <div class="site-header__container">
+            <a href="index.html" class="site-header__logo" aria-label="mikoverr's studio Главная">
+                <span class="site-header__logo-icon">MS</span>
+                <span class="site-header__logo-text">mikoverr's studio</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Основное меню">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item"><a href="index.html" class="site-nav__link">Главная</a></li>
+                    <li class="site-nav__item"><a href="catalog.html" class="site-nav__link site-nav__link--active"
+                            aria-current="page">Каталог решений</a></li>
+                    <li class="site-nav__item"><a href="product.html" class="site-nav__link">Кейс дня</a></li>
+                    <li class="site-nav__item"><a href="order.html" class="site-nav__link">Оставить бриф</a></li>
+                    <li class="site-nav__item"><a href="contacts.html" class="site-nav__link">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <div class="site-header__actions">
+                <a href="order.html" class="button button--primary site-header__btn">Заказать проект</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="main-content">
+        <section class="page-intro section-container">
+            <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                <ol class="breadcrumbs__list">
+                    <li class="breadcrumbs__item"><a href="index.html" class="breadcrumbs__link">Главная</a></li>
+                    <li class="breadcrumbs__item" aria-current="page">Каталог решений</li>
+                </ol>
+            </nav>
+            <h1 class="page-intro__title">Каталог коммерческих IT-решений</h1>
+            <p class="page-intro__subtitle">Найдено 6 типовых и кастомных направлений разработки под задачи бизнеса</p>
+        </section>
+
+        <section class="catalog-layout section-container">
+            <aside class="filter-panel" aria-label="Фильтры решений">
+                <div class="filter-panel__card">
+                    <h2 class="filter-panel__heading">Фильтры каталога</h2>
+
+                    <div class="filter-group">
+                        <h3 class="filter-group__title">Направления</h3>
+                        <ul class="filter-group__list">
+                            <li>
+                                <label class="filter-checkbox">
+                                    <input type="checkbox" name="cat" value="web" checked>
+                                    <span class="filter-checkbox__label">Веб-платформы (8)</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-checkbox">
+                                    <input type="checkbox" name="cat" value="crm" checked>
+                                    <span class="filter-checkbox__label">CRM / ERP и учёт (6)</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-checkbox">
+                                    <input type="checkbox" name="cat" value="mobile" checked>
+                                    <span class="filter-checkbox__label">Мобильные приложения (5)</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="filter-checkbox">
+                                    <input type="checkbox" name="cat" value="automation">
+                                    <span class="filter-checkbox__label">Автоматизация и API (4)</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3 class="filter-group__title">Бюджет проекта, ₽</h3>
+                        <div class="filter-range-inputs">
+                            <label for="price-from" class="skip-link">Бюджет от</label>
+                            <input id="price-from" type="number" placeholder="от 150 000" class="filter-input"
+                                value="150000">
+                            <span class="filter-range-dash">—</span>
+                            <label for="price-to" class="skip-link">Бюджет до</label>
+                            <input id="price-to" type="number" placeholder="до 1 500 000" class="filter-input"
+                                value="1000000">
+                        </div>
+                    </div>
+
+                    <div class="filter-panel__actions">
+                        <button type="button" class="button button--primary button--block">Применить фильтр</button>
+                        <button type="reset" class="button button--secondary button--block">Сбросить</button>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="catalog-content">
+                <div class="catalog-toolbar">
+                    <span class="catalog-toolbar__count">Показано 6 из 23 решений</span>
+                    <div class="catalog-toolbar__sorting">
+                        <label for="sortSelect" class="catalog-toolbar__label">Сортировка:</label>
+                        <select id="sortSelect" class="catalog-toolbar__select">
+                            <option value="popular">По популярности</option>
+                            <option value="price-asc">Сначала от меньшего бюджета</option>
+                            <option value="price-desc">Сначала масштабные проекты</option>
+                            <option value="speed">По скорости запуска MVP</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="cards-grid cards-grid--catalog">
+                    <article class="product-card product-card--hit">
+                        <span class="product-card__badge product-card__badge--hit">Хит спроса</span>
+                        <div class="product-card__image-box">
+                            <img src="images/web-platform.svg" alt="B2B и B2C веб-платформа" width="400" height="300"
+                                loading="lazy" class="product-card__img"
+                                onerror="this.src='https://placehold.co/400x300/282a2c/8ab4f8?text=Web+Platform'">
+                        </div>
+                        <div class="product-card__body">
+                            <span class="product-card__category">Веб-разработка</span>
+                            <h2 class="product-card__title">B2B / B2C Веб-платформа и портал</h2>
+                            <p class="product-card__description">Каталог услуг/товаров, личные кабинеты, роли
+                                пользователей, оплата и интеграции.</p>
+                            <div class="product-card__footer">
+                                <div class="product-card__pricing">
+                                    <span class="product-card__price">от 280 000 ₽</span>
+                                    <span class="product-card__old-price">от 320 000 ₽</span>
+                                </div>
+                                <a href="product.html" class="button button--primary product-card__button">Подробнее</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card product-card--sale">
+                        <span class="product-card__badge product-card__badge--sale">-15% Старт</span>
+                        <div class="product-card__image-box">
+                            <img src="images/crm-erp.svg" alt="CRM и ERP система учёта" width="400" height="300"
+                                loading="lazy" class="product-card__img"
+                                onerror="this.src='https://placehold.co/400x300/282a2c/f28b82?text=CRM+%26+ERP'">
+                        </div>
+                        <div class="product-card__body">
+                            <span class="product-card__category">Корпоративные системы</span>
+                            <h2 class="product-card__title">CRM / ERP и автоматизация учёта</h2>
+                            <p class="product-card__description">Воронка сделок, складской и финансовый учёт, дашборды
+                                KPI и выгрузка отчётов.</p>
+                            <div class="product-card__footer">
+                                <div class="product-card__pricing">
+                                    <span class="product-card__price">от 340 000 ₽</span>
+                                    <span class="product-card__old-price">от 400 000 ₽</span>
+                                </div>
+                                <a href="product.html" class="button button--primary product-card__button">Подробнее</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card product-card--new">
+                        <span class="product-card__badge product-card__badge--new">Новинка</span>
+                        <div class="product-card__image-box">
+                            <img src="images/mobile-app.svg" alt="Кроссплатформенное мобильное приложение" width="400"
+                                height="300" loading="lazy" class="product-card__img"
+                                onerror="this.src='https://placehold.co/400x300/282a2c/81c995?text=Mobile+App'">
+                        </div>
+                        <div class="product-card__body">
+                            <span class="product-card__category">Мобильные приложения</span>
+                            <h2 class="product-card__title">Мобильное приложение клиента и курьера</h2>
+                            <p class="product-card__description">Push-уведомления, трекинг заказов, геолокация и обмен
+                                данными с backend API.</p>
+                            <div class="product-card__footer">
+                                <div class="product-card__pricing">
+                                    <span class="product-card__price">от 390 000 ₽</span>
+                                </div>
+                                <a href="product.html" class="button button--primary product-card__button">Подробнее</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-card__image-box">
+                            <img src="images/api-integration.svg" alt="Интеграция API и сервисы автоматизации"
+                                width="400" height="300" loading="lazy" class="product-card__img"
+                                onerror="this.src='https://placehold.co/400x300/282a2c/8ab4f8?text=API+%26+Bots'">
+                        </div>
+                        <div class="product-card__body">
+                            <span class="product-card__category">Автоматизация</span>
+                            <h2 class="product-card__title">Шина интеграций API и Telegram-сервис</h2>
+                            <p class="product-card__description">Связка CRM, 1С, платёжных шлюзов и уведомлений для
+                                снижения ручного труда.</p>
+                            <div class="product-card__footer">
+                                <div class="product-card__pricing">
+                                    <span class="product-card__price">от 160 000 ₽</span>
+                                </div>
+                                <a href="product.html" class="button button--primary product-card__button">Подробнее</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card product-card--hit">
+                        <span class="product-card__badge product-card__badge--hit">Хит</span>
+                        <div class="product-card__image-box">
+                            <img src="images/analytics-bi.svg" alt="Аналитический портал и BI-отчётность" width="400"
+                                height="300" loading="lazy" class="product-card__img"
+                                onerror="this.src='https://placehold.co/400x300/282a2c/fbbc04?text=Analytics+BI'">
+                        </div>
+                        <div class="product-card__body">
+                            <span class="product-card__category">Аналитика</span>
+                            <h2 class="product-card__title">Аналитический кабинет и витрина данных</h2>
+                            <p class="product-card__description">Единая точка контроля продаж, конверсий и расходов с
+                                гибкой фильтрацией периодов.</p>
+                            <div class="product-card__footer">
+                                <div class="product-card__pricing">
+                                    <span class="product-card__price">от 230 000 ₽</span>
+                                    <span class="product-card__old-price">от 260 000 ₽</span>
+                                </div>
+                                <a href="product.html" class="button button--primary product-card__button">Подробнее</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card product-card--disabled">
+                        <span class="product-card__badge product-card__badge--disabled">Слот занят</span>
+                        <div class="product-card__image-box">
+                            <img src="images/ai-workflow.svg" alt="Высоконагруженный маркетплейс-модуль" width="400"
+                                height="300" loading="lazy" class="product-card__img"
+                                onerror="this.src='https://placehold.co/400x300/282a2c/9aa0a6?text=Custom+Module'">
+                        </div>
+                        <div class="product-card__body">
+                            <span class="product-card__category">Спецпроекты</span>
+                            <h2 class="product-card__title">Высоконагруженный маркетплейс-модуль</h2>
+                            <p class="product-card__description">Индивидуальная архитектура под пиковые нагрузки —
+                                ближайший слот старта на след. месяц.</p>
+                            <div class="product-card__footer">
+                                <div class="product-card__pricing">
+                                    <span class="product-card__price">от 550 000 ₽</span>
+                                </div>
+                                <button type="button" class="button button--disabled product-card__button"
+                                    disabled>Набор закрыт</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <nav class="pagination" aria-label="Страницы каталога">
+                    <ul class="pagination__list">
+                        <li><span class="pagination__link pagination__link--active" aria-current="page">1</span></li>
+                        <li><a href="#" class="pagination__link">2</a></li>
+                        <li><a href="#" class="pagination__link">3</a></li>
+                        <li><a href="#" class="pagination__link">Вперёд →</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__container">
+            <div class="site-footer__col">
+                <a href="index.html" class="site-footer__logo"><span>MS</span> mikoverr's studio</a>
+                <p class="site-footer__about">Студия разработки коммерческих IT-проектов из разных сфер. Проект КР №4.
+                </p>
+                <p class="site-footer__copyright">&copy; 2026 mikoverr's studio. Все права защищены.</p>
+            </div>
+
+            <div class="site-footer__col">
+                <h2 class="site-footer__title">Навигация</h2>
+                <ul class="site-footer__links">
+                    <li><a href="index.html" class="site-footer__link">Главная</a></li>
+                    <li><a href="catalog.html" class="site-footer__link">Каталог решений</a></li>
+                    <li><a href="product.html" class="site-footer__link">Кейс дня</a></li>
+                    <li><a href="order.html" class="site-footer__link">Оставить бриф</a></li>
+                    <li><a href="contacts.html" class="site-footer__link">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="site-footer__col">
+                <h2 class="site-footer__title">Быстрый переход</h2>
+                <ul class="site-footer__links">
+                    <li><a href="index.html#advantages" class="site-footer__link">Преимущества</a></li>
+                    <li><a href="index.html#popular" class="site-footer__link">Популярные решения</a></li>
+                    <li><a href="contacts.html" class="site-footer__link">Офис и связь</a></li>
+                </ul>
+            </div>
+
+            <div class="site-footer__col">
+                <h2 class="site-footer__title">Контакты</h2>
+                <address class="site-footer__contacts">
+                    <p><a href="tel:+79990000000" class="site-footer__link">+7 (999) 000-00-00</a></p>
+                    <p><a href="mailto:hello@mikoverr.studio" class="site-footer__link">hello@mikoverr.studio</a></p>
+                </address>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="button-to-top" id="btnToTop" aria-label="Наверх">↑</a>
+</body>
+
+</html>
