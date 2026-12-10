@@ -11,22 +11,16 @@ body.site-body {
 .site-nav__list {
     flex-direction: column;
     align-items: stretch;
-    gap: var(--space-xs);
 }
 
 .site-nav__link {
+    min-height: 44px;
     display: flex;
     align-items: center;
-    min-height: 44px;
 }
 
 .site-header__actions {
-    flex-direction: column;
-}
-
-.site-header__actions .button {
-    width: 100%;
-    min-height: 44px;
+    justify-content: space-between;
 }
 
 .hero-banner {
@@ -40,7 +34,7 @@ body.site-body {
 }
 
 .hero-banner__title {
-    font-size: clamp(1.85rem, 6vw, 2.75rem);
+    font-size: clamp(1.85rem, 6vw, 2.6rem);
 }
 
 .cards-grid {
@@ -56,12 +50,6 @@ body.site-body {
     order: -1;
 }
 
-.catalog-toolbar {
-    flex-direction: column;
-    align-items: stretch;
-}
-
-.order-layout,
 .contacts-grid {
     grid-template-columns: 1fr;
 }
@@ -71,18 +59,17 @@ body.site-body {
     align-items: stretch;
 }
 
-.order-form__input,
-.order-form__select,
-.order-form__textarea,
+.filter-input,
 .form-input,
 .form-select,
-.form-textarea {
+.form-textarea,
+.button {
     min-height: 44px;
 }
 
-.order-form__textarea,
-.form-textarea {
-    min-height: 110px;
+.button--icon {
+    min-width: 44px;
+    min-height: 44px;
 }
 
 .site-footer__container {
@@ -93,15 +80,7 @@ body.site-body {
 @media (min-width: 640px) {
     .cards-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .site-header__actions {
-        flex-direction: row;
-    }
-
-    .site-header__actions .button {
-        width: auto;
-    }
+    
 }
 
 @media (min-width: 768px) {
@@ -112,18 +91,11 @@ body.site-body {
 
     .site-nav__list {
         flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
     }
 
     .site-nav__link {
         min-height: auto;
         display: inline-block;
-    }
-
-    .catalog-toolbar {
-        flex-direction: row;
-        align-items: center;
     }
 
     .site-footer__container {
@@ -134,12 +106,14 @@ body.site-body {
         .chat-widget {
             right: 32px;
         }
+
         .button-to-top {
         bottom: 32px;
     }
-.chat-widget {
-    bottom: 88px;
-}
+
+        .chat-widget {
+            bottom: 88px;
+        }
 }
 
 @media (min-width: 1024px) {
@@ -167,7 +141,6 @@ body.site-body {
         order: initial;
     }
 
-    .order-layout,
     .contacts-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -178,6 +151,6 @@ body.site-body {
     }
 
     .site-footer__container {
-        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+        grid-template-columns: 2fr 1fr 1.5fr;
     }
 }

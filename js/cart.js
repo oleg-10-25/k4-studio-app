@@ -51,6 +51,13 @@ function addSolutionToCart(solution) {
     showStoreToast(`Добавлено в корзину: ${solution.title}`);
 }
 
+function removeSolutionFromCart(solutionId) {
+    cartItems = cartItems.filter((item) => item.id !== solutionId);
+    writeJsonToStorage(STORAGE_KEYS.cart, cartItems);
+    renderStoreState();
+    showStoreToast('Позиция удалена из корзины');
+}
+
 function toggleFavoriteSolution(solutionId) {
     const target = storeSolutions.find((item) => item.id === solutionId);
     if (favoriteIds.includes(solutionId)) {
@@ -80,33 +87,141 @@ function toggleCompareSolution(solutionId) {
     renderStoreState();
 }
 
-function renderComparePanel() {
-    const compareContainer = document.querySelector('[data-compare-panel]');
-    if (!compareContainer) {
+function createCell(text, isHeader = false) {
+    const cell = document.createElement(isHeader ? 'th' : 'td');
+    cell.textContent = text;
+    return cell;
+}
+
+function renderCompareTable() {
+    const container = document.querySelector('[data-compare-panel]');
+    if (!container) {
         return;
     }
-    compareContainer.textContent = '';
+    container.textContent = '';
 
     const selected = storeSolutions.filter((item) => compareIds.includes(item.id));
     if (selected.length === 0) {
-        const emptyText = document.createElement('p');
-        emptyText.className = 'text-muted';
-        emptyText.textContent = 'Выберите до 3 решений для сравнения характеристик и стоимости.';
-        compareContainer.append(emptyText);
+        const p = document.createElement('p');
+        p.className = 'section-header__desc';
+        p.textContent = 'Нажмите «Сравнить» на карточках решений, чтобы увидеть таблицу сравнения.';
+        container.append(p);
         return;
     }
 
-    const list = document.createElement('ul');
-    list.className = 'compare-list';
+    const wrapper = document.createElement('div');
+    wrapper.className = 'table-wrapper';
 
+    const table = document.createElement('table');
+    table.className = 'data-table';
+
+    const thead = document.createElement('thead');
+    const headRow = document.createElement('tr');
+    headRow.append(
+        createCell('Решение', true),
+        createCell('Стек', true),
+        createCell('Срок', true),
+        createCell('Стоимость', true),
+        createCell('Действие', true)
+    );
+    thead.append(headRow);
+
+    const tbody = document.createElement('tbody');
     selected.forEach((item) => {
-        const li = document.createElement('li');
-        li.className = 'compare-list__item';
-        li.textContent = `${item.title} — ${item.price.toLocaleString('ru-RU')} ₽ · ${item.stack} · ${item.term}`;
-        list.append(li);
+        const tr = document.createElement('tr');
+        const actionTd = document.createElement('td');
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'button button--secondary button--small';
+        removeBtn.textContent = 'Убрать';
+        removeBtn.addEventListener('click', () => toggleCompareSolution(item.id));
+        actionTd.append(removeBtn);
+
+        tr.append(
+            createCell(item.title),
+            createCell(item.stack),
+            createCell(item.term),
+            createCell(`${item.price.toLocaleString('ru-RU')} ₽`),
+            actionTd
+        );
+        tbody.append(tr);
     });
 
-    compareContainer.append(list);
+    table.append(thead, tbody);
+    wrapper.append(table);
+    container.append(wrapper);
+}
+
+function renderCartTable() {
+    const container = document.querySelector('[data-cart-table]');
+    if (!container) {
+        return;
+    }
+    container.textContent = '';
+
+    if (cartItems.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'section-header__desc';
+        p.textContent = 'Корзина пуста. Добавьте решение из каталога или витрины.';
+        container.append(p);
+        return;
+    }
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'table-wrapper';
+
+    const table = document.createElement('table');
+    table.className = 'data-table';
+
+    const thead = document.createElement('thead');
+    const headRow = document.createElement('tr');
+    headRow.append(
+        createCell('Позиция', true),
+        createCell('Кол-во', true),
+        createCell('Цена', true),
+        createCell('Сумма', true),
+        createCell('Удалить', true)
+    );
+    thead.append(headRow);
+
+    const tbody = document.createElement('tbody');
+    cartItems.forEach((item) => {
+        const tr = document.createElement('tr');
+        const delTd = document.createElement('td');
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'button button--secondary button--small';
+        delBtn.textContent = '×';
+        delBtn.setAttribute('aria-label', `Удалить ${item.title}`);
+        delBtn.addEventListener('click', () => removeSolutionFromCart(item.id));
+        delTd.append(delBtn);
+
+        tr.append(
+            createCell(item.title),
+            createCell(`${item.qty} шт.`),
+            createCell(`${item.price.toLocaleString('ru-RU')} ₽`),
+            createCell(`${(item.price * item.qty).toLocaleString('ru-RU')} ₽`),
+            delTd
+        );
+        tbody.append(tr);
+    });
+
+    const tfoot = document.createElement('tfoot');
+    const footRow = document.createElement('tr');
+    const subtotal = calculateCartSubtotal(cartItems);
+    const finalTotal = calculateCartFinalTotal(cartItems, activePromoCode);
+    const totalLabel = activePromoCode
+        ? `Итого (${activePromoCode}): ${finalTotal.toLocaleString('ru-RU')} ₽ (без скидки ${subtotal.toLocaleString('ru-RU')} ₽)`
+        : `Итого: ${subtotal.toLocaleString('ru-RU')} ₽`;
+
+    const totalCell = createCell(totalLabel, true);
+    totalCell.colSpan = 5;
+    footRow.append(totalCell);
+    tfoot.append(footRow);
+
+    table.append(thead, tbody, tfoot);
+    wrapper.append(table);
+    container.append(wrapper);
 }
 
 function renderStoreState() {
@@ -127,7 +242,8 @@ function renderStoreState() {
             (activePromoCode ? ` | Со скидкой (${activePromoCode}): ${finalTotal.toLocaleString('ru-RU')} руб.` : '');
     }
 
-    renderComparePanel();
+    renderCompareTable();
+    renderCartTable();
 }
 
 function initStoreCatalogControls() {
@@ -185,12 +301,12 @@ function initStoreChatWidget() {
         }
 
         const userMsg = document.createElement('p');
-        userMsg.className = 'chat-widget__msg chat-widget__msg--user';
+        userMsg.className = 'chat-widget__msg';
         userMsg.textContent = `Вы: ${text}`;
 
         const replyMsg = document.createElement('p');
-        replyMsg.className = 'chat-widget__msg chat-widget__msg--bot';
-        replyMsg.textContent = 'mikoverr\'s studio: Зафиксировали вопрос. Подробную смету можно отправить через раздел «Заказ / Бриф».';
+        replyMsg.className = 'chat-widget__msg';
+        replyMsg.textContent = 'mikoverr\'s studio: Ответим по составу решения и срокам в течение рабочего дня.';
 
         logEl.append(userMsg, replyMsg);
         inputEl.value = '';
