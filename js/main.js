@@ -80,3 +80,65 @@ if (btnToTop) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 }
+
+const THEME_KEY = STORAGE_KEYS.theme;
+const themeToggleBtn = document.getElementById('themeToggleBtn');
+
+function applyTheme(theme) {
+    if (theme === 'light') {
+        document.body.classList.add('theme-light');
+    } else {
+        document.body.classList.remove('theme-light');
+    }
+    try {
+        localStorage.setItem(THEME_KEY, theme);
+    } catch (err) {
+        console.warn('Не удалось сохранить тему:', err);
+    }
+}
+
+const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+applyTheme(savedTheme);
+
+if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+        const nextTheme = document.body.classList.contains('theme-light') ? 'dark' : 'light';
+        applyTheme(nextTheme);
+    });
+}
+
+const promoForm = document.getElementById('promoForm');
+const promoInput = document.getElementById('promoInput');
+const promoStatus = document.getElementById('promoStatus');
+
+if (promoForm && promoInput && promoStatus) {
+    promoForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const code = promoInput.value.trim().toUpperCase();
+        if (PROMO_CODES[code]) {
+            activePromoCode = code;
+            promoStatus.textContent = `Промокод ${code} применён (скидка ${Math.round(PROMO_CODES[code] * 100)}%).`;
+        } else {
+            activePromoCode = '';
+            promoStatus.textContent = 'Неизвестный промокод. Попробуйте MIKOV-15 или START-10.';
+        }
+        renderCartWidget();
+    });
+}
+
+const addDemoSolutionBtn = document.getElementById('addDemoSolutionBtn');
+const toggleFavoriteBtn = document.getElementById('toggleFavoriteBtn');
+
+if (addDemoSolutionBtn) {
+    addDemoSolutionBtn.addEventListener('click', () => {
+        addSolutionToCart(product);
+    });
+}
+
+if (toggleFavoriteBtn) {
+    toggleFavoriteBtn.addEventListener('click', () => {
+        toggleFavoriteSolution(product.id);
+    });
+}
+
+renderCartWidget();
