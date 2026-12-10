@@ -1278,3 +1278,16 @@ textarea {
     font-size: 0.9rem;
     font-style: normal;
 }
+
+body.site-body.theme-light {
+    --color-bg: #f8fafc;
+    --color-surface: #ffffff;
+    --color-surface-alt: #f1f5f9;
+    --color-text: #0f172a;
+    --color-text-muted: #475569;
+    --color-border: #cbd5e1;
+    --color-primary: #1a73e8;
+    --color-primary-dark: #1557b0;
+    --color-primary-ink: #ffffff;
+    --color-primary-surface: rgba(26, 115, 232, 0.12);
+}

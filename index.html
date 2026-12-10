@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <script src="js/data.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/cart.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 
@@ -79,6 +81,20 @@
                     <h2 id="js-check-title">Диагностика JavaScript-слоя (ПЗ №15)</h2>
                     <p class="js-message" aria-live="polite">JavaScript пока не выполнился.</p>
                     <pre class="product-output"></pre>
+                    <div class="hero-banner__buttons" style="margin-top: 16px;">
+                        <button type="button" class="button button--primary button--small" id="addDemoSolutionBtn">Добавить решение в
+                            смету</button>
+                        <button type="button" class="button button--secondary button--small" id="toggleFavoriteBtn">В избранное</button>
+                        <button type="button" class="button button--outline button--small" id="themeToggleBtn">Сменить тему</button>
+                    </div>
+                    <p class="js-message" data-cart-summary style="margin-top: 12px;"></p>
+                    <form id="promoForm" class="order-form__actions" style="margin-top: 12px;">
+                        <label for="promoInput" class="skip-link">Промокод</label>
+                        <input id="promoInput" type="text" class="filter-input" placeholder="Промокод: MIKOV-15 или START-10"
+                            style="max-width: 280px;">
+                        <button type="submit" class="button button--secondary button--small">Применить промокод</button>
+                    </form>
+                    <p class="js-message" id="promoStatus" style="margin-top: 8px;"></p>
                 </div>
             </div>
         </section>
