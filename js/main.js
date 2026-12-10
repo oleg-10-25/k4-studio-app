@@ -29,7 +29,7 @@ function createProductSummary(item) {
 }
 
 const productSummary = createProductSummary(product);
-console.log('Размер скидки:', formatPrice(calculateDiscount(product.price, product.discountPercent)));
+console.log('Скидка:', formatPrice(calculateDiscount(product.price, product.discountPercent)));
 console.log('Итоговая цена:', formatPrice(calculateFinalPrice(product.price, product.discountPercent)));
 console.log(productSummary);
 
@@ -43,6 +43,73 @@ if (messageElement) {
 if (productOutputElement) {
     productOutputElement.textContent = productSummary;
 }
+
+const themeToggleBtn = document.getElementById('themeToggleBtn');
+
+function applyStoreTheme(theme) {
+    if (theme === 'light') {
+        document.body.classList.add('theme-light');
+    } else {
+        document.body.classList.remove('theme-light');
+    }
+    try {
+        localStorage.setItem(STORAGE_KEYS.theme, theme);
+    } catch (err) {
+        console.warn('Ошибка сохранения темы:', err);
+    }
+}
+
+applyStoreTheme(localStorage.getItem(STORAGE_KEYS.theme) || 'dark');
+
+if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+        const nextTheme = document.body.classList.contains('theme-light') ? 'dark' : 'light';
+        applyStoreTheme(nextTheme);
+        showStoreToast(`Тема переключена: ${nextTheme === 'light' ? 'светлая' : 'тёмная Google'}`);
+    });
+}
+
+const promoForm = document.getElementById('promoForm');
+const promoInput = document.getElementById('promoInput');
+const promoStatus = document.getElementById('promoStatus');
+
+if (promoForm && promoInput && promoStatus) {
+    promoForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const code = promoInput.value.trim().toUpperCase();
+        if (PROMO_CODES[code]) {
+            activePromoCode = code;
+            promoStatus.textContent = `Промокод ${code} применён (скидка ${Math.round(PROMO_CODES[code] * 100)}%).`;
+            showStoreToast(`Промокод ${code} активирован`);
+        } else {
+            activePromoCode = '';
+            promoStatus.textContent = 'Неизвестный промокод. Используйте MIKOV-15 или START-10.';
+        }
+        renderStoreState();
+    });
+}
+
+document.querySelectorAll('[data-add-solution]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.addSolution);
+        const found = storeSolutions.find((item) => item.id === id) || product;
+        addSolutionToCart(found);
+    });
+});
+
+document.querySelectorAll('[data-fav-solution]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.favSolution);
+        toggleFavoriteSolution(id);
+    });
+});
+
+document.querySelectorAll('[data-compare-solution]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.compareSolution);
+        toggleCompareSolution(id);
+    });
+});
 
 const openModalBtn = document.getElementById('openModalBtn');
 const closeModalBtn = document.getElementById('closeModalBtn');
@@ -71,6 +138,7 @@ if (fastOrderForm && fastOrderDialog) {
         }
         fastOrderForm.reset();
         fastOrderDialog.close();
+        showStoreToast('Заявка принята! Менеджер свяжется с вами.');
     });
 }
 
@@ -81,64 +149,6 @@ if (btnToTop) {
     });
 }
 
-const THEME_KEY = STORAGE_KEYS.theme;
-const themeToggleBtn = document.getElementById('themeToggleBtn');
-
-function applyTheme(theme) {
-    if (theme === 'light') {
-        document.body.classList.add('theme-light');
-    } else {
-        document.body.classList.remove('theme-light');
-    }
-    try {
-        localStorage.setItem(THEME_KEY, theme);
-    } catch (err) {
-        console.warn('Не удалось сохранить тему:', err);
-    }
-}
-
-const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
-applyTheme(savedTheme);
-
-if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-        const nextTheme = document.body.classList.contains('theme-light') ? 'dark' : 'light';
-        applyTheme(nextTheme);
-    });
-}
-
-const promoForm = document.getElementById('promoForm');
-const promoInput = document.getElementById('promoInput');
-const promoStatus = document.getElementById('promoStatus');
-
-if (promoForm && promoInput && promoStatus) {
-    promoForm.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const code = promoInput.value.trim().toUpperCase();
-        if (PROMO_CODES[code]) {
-            activePromoCode = code;
-            promoStatus.textContent = `Промокод ${code} применён (скидка ${Math.round(PROMO_CODES[code] * 100)}%).`;
-        } else {
-            activePromoCode = '';
-            promoStatus.textContent = 'Неизвестный промокод. Попробуйте MIKOV-15 или START-10.';
-        }
-        renderCartWidget();
-    });
-}
-
-const addDemoSolutionBtn = document.getElementById('addDemoSolutionBtn');
-const toggleFavoriteBtn = document.getElementById('toggleFavoriteBtn');
-
-if (addDemoSolutionBtn) {
-    addDemoSolutionBtn.addEventListener('click', () => {
-        addSolutionToCart(product);
-    });
-}
-
-if (toggleFavoriteBtn) {
-    toggleFavoriteBtn.addEventListener('click', () => {
-        toggleFavoriteSolution(product.id);
-    });
-}
-
-renderCartWidget();
+initStoreCatalogControls();
+initStoreChatWidget();
+renderStoreState();

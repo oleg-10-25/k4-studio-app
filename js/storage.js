@@ -1,7 +1,8 @@
 const STORAGE_KEYS = {
-    cart: 'mikoverr_kr4_cart',
-    favorites: 'mikoverr_kr4_favorites',
-    theme: 'mikoverr_kr4_theme'
+    cart: 'mikoverr_store_cart',
+    favorites: 'mikoverr_store_favorites',
+    compare: 'mikoverr_store_compare',
+    theme: 'mikoverr_store_theme'
 };
 
 function readJsonFromStorage(key, fallbackValue) {

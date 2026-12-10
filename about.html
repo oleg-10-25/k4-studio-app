@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="О студии mikoverr's studio — подход к коммерческой разработке, гарантии и сравнение пакетов.">
+    <title>О нас — mikoverr's studio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body class="site-body">
+    <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+        <div class="site-header__container">
+            <a href="index.html" class="site-header__logo" aria-label="mikoverr's studio Главная">
+                <span class="site-header__logo-icon">MS</span>
+                <span class="site-header__logo-text">mikoverr's studio</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Основное меню">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item"><a href="index.html" class="site-nav__link">Главная</a></li>
+                    <li class="site-nav__item"><a href="catalog.html" class="site-nav__link">Каталог</a></li>
+                    <li class="site-nav__item"><a href="about.html" class="site-nav__link site-nav__link--active"
+                            aria-current="page">О нас</a></li>
+                    <li class="site-nav__item"><a href="order.html" class="site-nav__link">Заказ / Бриф</a></li>
+                    <li class="site-nav__item"><a href="contacts.html" class="site-nav__link">Контакты</a></li>
+                    <li class="site-nav__item"><a href="index.html#advantages" class="site-nav__link">Преимущества</a>
+                    </li>
+                    <li class="site-nav__item"><a href="index.html#popular" class="site-nav__link">Хиты каталога</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="site-header__actions">
+                <button type="button" class="button button--secondary site-header__btn"
+                    id="themeToggleBtn">Тема</button>
+                <a href="order.html" class="button button--primary site-header__btn" id="headerCartLink">Корзина (0)</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="main-content">
+        <section class="page-intro section-container">
+            <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                <ol class="breadcrumbs__list">
+                    <li class="breadcrumbs__item"><a href="index.html" class="breadcrumbs__link">Главная</a></li>
+                    <li class="breadcrumbs__item" aria-current="page">О нас</li>
+                </ol>
+            </nav>
+            <h1 class="page-intro__title">О студии mikoverr's studio</h1>
+            <p class="page-intro__subtitle">Создаём коммерческие IT-продукты и цифровые сервисы для бизнеса из разных
+                сфер.</p>
+        </section>
+
+        <section class="section-container section-block">
+            <div class="table-responsive table-wrapper">
+                <table class="specs-table">
+                    <caption class="specs-table__caption">Таблица 1. Форматы сотрудничества и пакетов в mikoverr's
+                        studio</caption>
+                    <thead class="specs-table__head">
+                        <tr>
+                            <th scope="col" class="specs-table__th">Параметр</th>
+                            <th scope="col" class="specs-table__th">MVP Start</th>
+                            <th scope="col" class="specs-table__th specs-table__th--highlight">Business Pro</th>
+                            <th scope="col" class="specs-table__th">Enterprise</th>
+                        </tr>
+                    </thead>
+                    <tbody class="specs-table__body">
+                        <tr>
+                            <th scope="row" class="specs-table__row-header">Срок запуска</th>
+                            <td>от 3 недель</td>
+                            <td class="specs-table__td--highlight">от 6 недель</td>
+                            <td>от 10 недель</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="specs-table__row-header">Бюджет</th>
+                            <td>от 180 000 ₽</td>
+                            <td class="specs-table__td--highlight">от 280 000 ₽</td>
+                            <td>от 520 000 ₽</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="specs-table__row-header">Поддержка и SLA</th>
+                            <td>14 дней гарантии</td>
+                            <td class="specs-table__td--highlight">30 дней поддержки</td>
+                            <td>До 12 месяцев SLA</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div class="store-toast" id="storeToast" role="status" aria-live="polite"></div>
+
+    <aside class="chat-widget" aria-label="Виджет-чат студии">
+        <div class="chat-widget__panel" id="chatPanel">
+            <div class="chat-widget__header">Чат с mikoverr's studio</div>
+            <div class="chat-widget__log" id="chatLog">
+                <p class="chat-widget__msg">mikoverr's studio: Расскажите о вашей задаче — подскажем формат старта.</p>
+            </div>
+            <form class="chat-widget__form" id="chatForm">
+                <label for="chatInput" class="skip-link">Сообщение в чат</label>
+                <input id="chatInput" type="text" class="filter-input" placeholder="Ваш вопрос...">
+                <button type="submit" class="button button--primary button--small">→</button>
+            </form>
+        </div>
+        <button type="button" class="chat-widget__toggle" id="chatToggleBtn" aria-expanded="false">Чат студии</button>
+    </aside>
+
+    <a href="#" class="button-to-top" id="btnToTop" aria-label="Наверх">↑</a>
+
+    <footer class="site-footer">
+        <div class="site-footer__container">
+            <div class="site-footer__col">
+                <a href="index.html" class="site-footer__logo"><span>MS</span> mikoverr's studio</a>
+                <p class="site-footer__about">Интернет-магазин коммерческих IT-решений и заказной разработки.</p>
+                <p class="site-footer__copyright">&copy; 2026 mikoverr's studio. Все права защищены.</p>
+            </div>
+
+            <div class="site-footer__col">
+                <h2 class="site-footer__title">Разделы магазина</h2>
+                <ul class="site-footer__links">
+                    <li><a href="index.html" class="site-footer__link">Главная</a></li>
+                    <li><a href="catalog.html" class="site-footer__link">Каталог</a></li>
+                    <li><a href="about.html" class="site-footer__link">О нас</a></li>
+                    <li><a href="order.html" class="site-footer__link">Заказ / Бриф</a></li>
+                    <li><a href="contacts.html" class="site-footer__link">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="site-footer__col">
+                <h2 class="site-footer__title">Покупателям</h2>
+                <ul class="site-footer__links">
+                    <li><a href="catalog.html" class="site-footer__link">Выбрать решение</a></li>
+                    <li><a href="order.html" class="site-footer__link">Оформить заказ</a></li>
+                    <li><a href="about.html" class="site-footer__link">О студии</a></li>
+                </ul>
+            </div>
+
+            <div class="site-footer__col">
+                <h2 class="site-footer__title">Связь и офис</h2>
+                <address class="site-footer__contacts">
+                    <p>Адрес: г. Москва, технопарк «Индустриальный», 408</p>
+                    <p>Телефон: <a href="tel:+79990000000" class="site-footer__link">+7 (999) 000-00-00</a></p>
+                    <p>Режим работы: Пн–Пт, 10:00 — 20:00</p>
+                    <p>Почта: <a href="mailto:hello@mikoverr.studio" class="site-footer__link">hello@mikoverr.studio</a>
+                    </p>
+                    <p>Соцсети: <a href="https://t.me" target="_blank" rel="noopener noreferrer"
+                            class="site-footer__link">Telegram</a> · <a href="https://vk.com" target="_blank"
+                            rel="noopener noreferrer" class="site-footer__link">VK</a></p>
+                </address>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

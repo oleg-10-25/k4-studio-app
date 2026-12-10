@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="mikoverr's studio — студия разработки коммерческих IT-проектов из разных сфер. Адаптивный сайт с базовым JavaScript-слоем.">
-    <title>mikoverr's studio — Студия коммерческой IT-разработки</title>
+        content="mikoverr's studio — интернет-магазин коммерческих IT-решений и цифровых продуктов для бизнеса.">
+    <title>mikoverr's studio — Интернет-магазин IT-решений</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <script src="js/data.js" defer></script>
@@ -29,16 +29,19 @@
                 <ul class="site-nav__list">
                     <li class="site-nav__item"><a href="index.html" class="site-nav__link site-nav__link--active"
                             aria-current="page">Главная</a></li>
-                    <li class="site-nav__item"><a href="catalog.html" class="site-nav__link">Каталог решений</a></li>
-                    <li class="site-nav__item"><a href="product.html" class="site-nav__link">Кейс дня</a></li>
-                    <li class="site-nav__item"><a href="order.html" class="site-nav__link">Оставить бриф</a></li>
+                    <li class="site-nav__item"><a href="catalog.html" class="site-nav__link">Каталог</a></li>
+                    <li class="site-nav__item"><a href="about.html" class="site-nav__link">О нас</a></li>
+                    <li class="site-nav__item"><a href="order.html" class="site-nav__link">Заказ / Бриф</a></li>
                     <li class="site-nav__item"><a href="contacts.html" class="site-nav__link">Контакты</a></li>
+                    <li class="site-nav__item"><a href="#advantages" class="site-nav__link">Преимущества</a></li>
+                    <li class="site-nav__item"><a href="#popular" class="site-nav__link">Хиты каталога</a></li>
+                    <li class="site-nav__item"><a href="#contacts" class="site-nav__link">Заявка</a></li>
                 </ul>
             </nav>
 
             <div class="site-header__actions">
-                <a href="index.html#popular" class="button button--secondary site-header__btn">Популярные решения</a>
-                <a href="order.html" class="button button--primary site-header__btn">Заказать проект</a>
+                <button type="button" class="button button--secondary site-header__btn" id="themeToggleBtn">Тема</button>
+                <a href="order.html" class="button button--primary site-header__btn" id="headerCartLink">Корзина (0)</a>
             </div>
         </div>
     </header>
@@ -47,15 +50,16 @@
         <section class="hero-banner">
             <div class="hero-banner__inner">
                 <div class="hero-banner__content">
-                    <span class="badge badge--primary hero-banner__badge">Full-Cycle IT Development</span>
-                    <h1 class="hero-banner__title">Разрабатываем коммерческие IT-продукты под ключ</h1>
+                    <span class="badge badge--primary hero-banner__badge">Магазин IT-решений для бизнеса</span>
+                    <h1 class="hero-banner__title">Готовые коммерческие IT-решения и разработка под ключ</h1>
                     <p class="hero-banner__description">
-                        Создаём масштабируемые веб-платформы, мобильные приложения, корпоративные системы и сервисы
-                        автоматизации для бизнеса из разных отраслей.
+                        Выбирайте типовые модули, платформы и корпоративные системы с прозрачной стоимостью, добавляйте
+                        в корзину или сравнение и оформляйте заказ онлайн.
                     </p>
                     <div class="hero-banner__buttons">
-                        <a href="catalog.html" class="button button--primary button--large">Каталог решений</a>
-                        <a href="#advantages" class="button button--outline button--large">Преимущества студии</a>
+                        <a href="catalog.html" class="button button--primary button--large">Перейти в каталог</a>
+                        <button type="button" class="button button--outline button--large" id="openModalBtn">Быстрый
+                            заказ</button>
                     </div>
                 </div>
 
@@ -64,30 +68,33 @@
                         <picture>
                             <source media="(min-width: 1024px)" srcset="images/hero-desktop.svg">
                             <source media="(min-width: 768px)" srcset="images/hero-tablet.svg">
-                            <img src="images/hero-mobile.svg"
-                                alt="Интерфейс и архитектура коммерческого IT-продукта mikoverr's studio" width="600"
-                                height="400" class="hero-banner__image"
-                                onerror="this.src='https://placehold.co/600x400/1e1f20/8ab4f8?text=mikoverr%27s+studio'">
+                            <img src="images/hero-mobile.svg" alt="Витрина коммерческих IT-решений mikoverr's studio" width="600" height="400"
+                                class="hero-banner__image" onerror="this.src='https://placehold.co/600x400/1e1f20/8ab4f8?text=mikoverr%27s+store'">
                         </picture>
-                        <div class="hero-banner__floating-tag">MVP от 3 недель</div>
+                        <div class="hero-banner__floating-tag">Старт от 3 недель</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="section-block" aria-labelledby="js-check-title">
+        <section class="section-block" aria-labelledby="store-tools-title">
             <div class="section-container">
                 <div class="js-check__box">
-                    <h2 id="js-check-title">Диагностика JavaScript-слоя (ПЗ №15)</h2>
+                    <h2 id="store-tools-title">Корзина, избранное, сравнение, промокод и диагностика JS</h2>
                     <p class="js-message" aria-live="polite">JavaScript пока не выполнился.</p>
                     <pre class="product-output"></pre>
+
                     <div class="hero-banner__buttons" style="margin-top: 16px;">
-                        <button type="button" class="button button--primary button--small" id="addDemoSolutionBtn">Добавить решение в
-                            смету</button>
-                        <button type="button" class="button button--secondary button--small" id="toggleFavoriteBtn">В избранное</button>
-                        <button type="button" class="button button--outline button--small" id="themeToggleBtn">Сменить тему</button>
+                        <button type="button" class="button button--primary button--small" data-add-solution="1">В
+                            корзину</button>
+                        <button type="button" class="button button--secondary button--small" data-fav-solution="1">В
+                            избранное</button>
+                        <button type="button" class="button button--outline button--small" data-compare-solution="1">В
+                            сравнение</button>
                     </div>
+
                     <p class="js-message" data-cart-summary style="margin-top: 12px;"></p>
+
                     <form id="promoForm" class="order-form__actions" style="margin-top: 12px;">
                         <label for="promoInput" class="skip-link">Промокод</label>
                         <input id="promoInput" type="text" class="filter-input" placeholder="Промокод: MIKOV-15 или START-10"
@@ -95,6 +102,7 @@
                         <button type="submit" class="button button--secondary button--small">Применить промокод</button>
                     </form>
                     <p class="js-message" id="promoStatus" style="margin-top: 8px;"></p>
+<div class="compare-box" data-compare-panel></div>
                 </div>
             </div>
         </section>
@@ -102,8 +110,8 @@
         <section id="advantages" class="features section-block">
             <div class="section-container">
                 <header class="section-header">
-                    <span class="section-header__subtitle">Подход к работе</span>
-                    <h2 class="section-header__title">Преимущества mikoverr's studio</h2>
+                    <span class="section-header__subtitle">Сервис магазина</span>
+                    <h2 class="section-header__title">Преимущества покупки решений в mikoverr's studio</h2>
                 </header>
 
                 <div class="features__grid">
@@ -111,36 +119,36 @@
                         <div class="feature-item__icon-wrapper" aria-hidden="true">
                             <span class="feature-item__icon">⚙️</span>
                         </div>
-                        <h3 class="feature-item__title">Архитектура под рост</h3>
-                        <p class="feature-item__text">Проектируем модульные сервисы с чистым кодом и документированным
-                            API под высокие нагрузки.</p>
+                        <h3 class="feature-item__title">Фиксированные пакеты и модули</h3>
+                        <p class="feature-item__text">Понятный состав работ, сроки запуска и прозрачный расчёт сметы до
+                            старта.</p>
                     </article>
 
                     <article class="feature-item">
                         <div class="feature-item__icon-wrapper" aria-hidden="true">
                             <span class="feature-item__icon">📊</span>
                         </div>
-                        <h3 class="feature-item__title">Прозрачные спринты</h3>
-                        <p class="feature-item__text">Регулярные демонстрации прогресса, фиксированные этапы и понятная
-                            оценка трудозатрат.</p>
+                        <h3 class="feature-item__title">Готовая архитектура под рост</h3>
+                        <p class="feature-item__text">Масштабируемый код, документированное API и интеграция с внешними
+                            сервисами.</p>
                     </article>
 
                     <article class="feature-item">
                         <div class="feature-item__icon-wrapper" aria-hidden="true">
                             <span class="feature-item__icon">🌐</span>
                         </div>
-                        <h3 class="feature-item__title">Разные предметные сферы</h3>
-                        <p class="feature-item__text">Реализуем проекты для e-commerce, финтеха, логистики, образования
-                            и внутренней автоматизации.</p>
+                        <h3 class="feature-item__title">Решения под разные отрасли</h3>
+                        <p class="feature-item__text">E-commerce, CRM/ERP, мобильные приложения и автоматизация
+                            бизнес-процессов.</p>
                     </article>
 
                     <article class="feature-item">
                         <div class="feature-item__icon-wrapper" aria-hidden="true">
                             <span class="feature-item__icon">🛠️</span>
                         </div>
-                        <h3 class="feature-item__title">SLA и развитие продукта</h3>
-                        <p class="feature-item__text">Сопровождаем продукты после релиза, настраиваем мониторинг и
-                            поэтапно внедряем новые функции.</p>
+                        <h3 class="feature-item__title">Передача прав и SLA</h3>
+                        <p class="feature-item__text">Полные права на код и репозитории, гарантийная поддержка и
+                            развитие продукта.</p>
                     </article>
                 </div>
             </div>
@@ -149,56 +157,56 @@
         <section id="popular" class="popular-products section-block section-block--alt">
             <div class="section-container">
                 <header class="section-header">
-                    <span class="section-header__subtitle">Востребованные направления</span>
-                    <h2 class="section-header__title">Популярные IT-решения</h2>
-                    <p class="section-header__desc">Готовые архитектурные базы и кастомная разработка под задачи
-                        бизнеса.</p>
+                    <span class="section-header__subtitle">Витрина</span>
+                    <h2 class="section-header__title">Популярные IT-решения в магазине</h2>
+                    <p class="section-header__desc">Выберите решение для добавления в корзину, избранное или сравнение.
+                    </p>
                 </header>
 
                 <div class="cards-grid">
                     <article class="product-card product-card--hit">
-                        <span class="product-card__badge product-card__badge--hit">Хит спроса</span>
+                        <span class="product-card__badge product-card__badge--hit">Хит</span>
                         <div class="product-card__image-box">
                             <img src="images/web-platform-640.svg"
                                 srcset="images/web-platform-480.svg 480w, images/web-platform-640.svg 640w, images/web-platform-960.svg 960w"
                                 sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                                alt="Коммерческая B2B/B2C веб-платформа и личный кабинет" width="640" height="480"
-                                loading="lazy" class="product-card__img"
+                                alt="B2B / B2C Веб-платформа и кабинет" width="640" height="480" loading="lazy"
+                                class="product-card__img"
                                 onerror="this.removeAttribute('srcset'); this.src='https://placehold.co/400x300/282a2c/8ab4f8?text=Web+Platform'">
                         </div>
                         <div class="product-card__body">
-                            <span class="product-card__category">Веб-разработка</span>
+                            <span class="product-card__category">Веб-платформы</span>
                             <h3 class="product-card__title">B2B / B2C Веб-платформа и кабинет</h3>
-                            <p class="product-card__description">Каталог услуг/товаров, личные кабинеты, разграничение
-                                ролей, оплата и интеграции.</p>
+                            <p class="product-card__description">Каталог, личные кабинеты, роли доступа, онлайн-оплата и
+                                интеграции по API.</p>
                             <div class="product-card__footer">
                                 <div class="product-card__pricing">
-                                    <span class="product-card__price">от 280 000 ₽</span>
-                                    <span class="product-card__old-price">от 320 000 ₽</span>
+                                    <span class="product-card__price">280 000 ₽</span>
+                                    <span class="product-card__old-price">320 000 ₽</span>
                                 </div>
-                                <a href="product.html" class="button button--primary product-card__button">Подробнее</a>
+                                <button type="button" class="button button--primary button--small" data-add-solution="1">В корзину</button>
                             </div>
                         </div>
                     </article>
 
                     <article class="product-card product-card--sale">
-                        <span class="product-card__badge product-card__badge--sale">Скидка -15%</span>
+                        <span class="product-card__badge product-card__badge--sale">-15%</span>
                         <div class="product-card__image-box">
-                            <img src="images/crm-erp.svg" alt="CRM и ERP система корпоративного учёта" width="640"
-                                height="480" loading="lazy" class="product-card__img"
+                            <img src="images/crm-erp.svg" alt="CRM / ERP и автоматизация учёта" width="640" height="480" loading="lazy"
+                                class="product-card__img"
                                 onerror="this.src='https://placehold.co/400x300/282a2c/f28b82?text=CRM+%26+ERP'">
                         </div>
                         <div class="product-card__body">
-                            <span class="product-card__category">Корпоративные системы</span>
+                            <span class="product-card__category">CRM / ERP</span>
                             <h3 class="product-card__title">CRM / ERP и автоматизация учёта</h3>
-                            <p class="product-card__description">Управление заявками, складской и финансовый учёт,
-                                аналитические дашборды и отчёты.</p>
+                            <p class="product-card__description">Воронка сделок, складской и финансовый учёт, дашборды
+                                KPI и отчёты.</p>
                             <div class="product-card__footer">
                                 <div class="product-card__pricing">
-                                    <span class="product-card__price">от 340 000 ₽</span>
-                                    <span class="product-card__old-price">от 400 000 ₽</span>
+                                    <span class="product-card__price">340 000 ₽</span>
+                                    <span class="product-card__old-price">400 000 ₽</span>
                                 </div>
-                                <a href="product.html" class="button button--primary product-card__button">Подробнее</a>
+                                <button type="button" class="button button--primary button--small" data-add-solution="2">В корзину</button>
                             </div>
                         </div>
                     </article>
@@ -206,28 +214,27 @@
                     <article class="product-card product-card--new">
                         <span class="product-card__badge product-card__badge--new">Новинка</span>
                         <div class="product-card__image-box">
-                            <img src="images/mobile-app.svg" alt="Мобильное приложение для клиентов и курьеров"
-                                width="640" height="480" loading="lazy" class="product-card__img"
+                            <img src="images/mobile-app.svg" alt="Мобильное приложение клиента и курьера" width="640" height="480" loading="lazy"
+                                class="product-card__img"
                                 onerror="this.src='https://placehold.co/400x300/282a2c/81c995?text=Mobile+App'">
                         </div>
                         <div class="product-card__body">
                             <span class="product-card__category">Мобильные приложения</span>
-                            <h3 class="product-card__title">Мобильное приложение клиентов и курьеров</h3>
+                            <h3 class="product-card__title">Мобильное приложение клиента и курьера</h3>
                             <p class="product-card__description">Push-уведомления, трекинг заказов, геолокация и
-                                синхронизация данных с серверным API.</p>
+                                синхронизация с сервером.</p>
                             <div class="product-card__footer">
                                 <div class="product-card__pricing">
-                                    <span class="product-card__price">от 390 000 ₽</span>
+                                    <span class="product-card__price">390 000 ₽</span>
                                 </div>
-                                <a href="product.html" class="button button--primary product-card__button">Подробнее</a>
+                                <button type="button" class="button button--primary button--small" data-add-solution="3">В корзину</button>
                             </div>
                         </div>
                     </article>
                 </div>
 
                 <div class="section-actions">
-                    <a href="catalog.html" class="button button--outline button--large">Смотреть все решения в каталоге
-                        →</a>
+                    <a href="catalog.html" class="button button--outline button--large">Открыть весь каталог →</a>
                 </div>
             </div>
         </section>
@@ -236,65 +243,109 @@
             <div class="section-container">
                 <div class="banner-cta">
                     <div class="banner-cta__content">
-                        <h2 class="banner-cta__title">Обсудим ваш коммерческий IT-проект?</h2>
-                        <p class="banner-cta__text">Опишите задачу в брифе — поможем определить архитектуру, состав
-                            команды, сроки и бюджет.</p>
+                        <h2 class="banner-cta__title">Готовы оформить заказ или бриф на разработку?</h2>
+                        <p class="banner-cta__text">Перейдите к оформлению заказа со всеми выбранными позициями или
+                            свяжитесь со студией.</p>
                         <div class="banner-cta__buttons">
-                            <a href="order.html" class="button button--primary">Заполнить бриф</a>
-                            <a href="contacts.html" class="button button--secondary">Контакты студии</a>
+                            <a href="order.html" class="button button--primary">Оформить заказ</a>
+                            <a href="contacts.html" class="button button--secondary">Контакты</a>
                         </div>
                     </div>
 
                     <div class="banner-cta__info-badge">
                         <span class="banner-cta__number">35+</span>
-                        <span class="banner-cta__label">запущенных IT-проектов</span>
+                        <span class="banner-cta__label">запущенных проектов</span>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
+    <dialog id="fastOrderDialog" class="modal-dialog" aria-labelledby="fastOrderTitle">
+        <div class="modal-dialog__container">
+            <header class="modal-dialog__header">
+                <h2 class="modal-dialog__title" id="fastOrderTitle">Быстрый заказ в 1 клик</h2>
+                <button type="button" class="modal-dialog__close" id="closeModalBtn" aria-label="Закрыть модальное окно">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </header>
+            <div class="modal-dialog__body">
+                <form id="fastOrderForm" class="modal-dialog__form">
+                    <div class="form-group">
+                        <label for="fastName" class="form-label">Ваше имя <span class="required-star">*</span></label>
+                        <input type="text" id="fastName" name="customer_name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fastPhone" class="form-label">Телефон <span class="required-star">*</span></label>
+                        <input type="tel" id="fastPhone" name="customer_phone" class="form-input" required>
+                    </div>
+                    <button type="submit" class="button button--primary button--block">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+    
+    <div class="store-toast" id="storeToast" role="status" aria-live="polite"></div>
+    
+    <aside class="chat-widget" aria-label="Виджет-чат студии">
+        <div class="chat-widget__panel" id="chatPanel">
+            <div class="chat-widget__header">Чат с mikoverr's studio</div>
+            <div class="chat-widget__log" id="chatLog">
+                <p class="chat-widget__msg">mikoverr's studio: Здравствуйте! Подскажите, какое решение интересует?</p>
+            </div>
+            <form class="chat-widget__form" id="chatForm">
+                <label for="chatInput" class="skip-link">Сообщение в чат</label>
+                <input id="chatInput" type="text" class="filter-input" placeholder="Ваш вопрос...">
+                <button type="submit" class="button button--primary button--small">→</button>
+            </form>
+        </div>
+        <button type="button" class="chat-widget__toggle" id="chatToggleBtn" aria-expanded="false">Чат студии</button>
+    </aside>
+    
+    <a href="#" class="button-to-top" id="btnToTop" aria-label="Наверх">↑</a>
+
     <footer class="site-footer">
         <div class="site-footer__container">
             <div class="site-footer__col">
                 <a href="index.html" class="site-footer__logo"><span>MS</span> mikoverr's studio</a>
-                <p class="site-footer__about">Студия разработки коммерческих IT-проектов из разных сфер. Проект КР №4.
-                </p>
+                <p class="site-footer__about">Интернет-магазин коммерческих IT-решений и заказной разработки.</p>
                 <p class="site-footer__copyright">&copy; 2026 mikoverr's studio. Все права защищены.</p>
             </div>
 
             <div class="site-footer__col">
-                <h2 class="site-footer__title">Навигация</h2>
+                <h2 class="site-footer__title">Разделы магазина</h2>
                 <ul class="site-footer__links">
                     <li><a href="index.html" class="site-footer__link">Главная</a></li>
-                    <li><a href="catalog.html" class="site-footer__link">Каталог решений</a></li>
-                    <li><a href="product.html" class="site-footer__link">Кейс дня</a></li>
-                    <li><a href="order.html" class="site-footer__link">Оставить бриф</a></li>
+                    <li><a href="catalog.html" class="site-footer__link">Каталог</a></li>
+                    <li><a href="about.html" class="site-footer__link">О нас</a></li>
+                    <li><a href="order.html" class="site-footer__link">Заказ / Бриф</a></li>
                     <li><a href="contacts.html" class="site-footer__link">Контакты</a></li>
                 </ul>
             </div>
 
             <div class="site-footer__col">
-                <h2 class="site-footer__title">Якорные ссылки</h2>
+                <h2 class="site-footer__title">Покупателям</h2>
                 <ul class="site-footer__links">
-                    <li><a href="index.html#advantages" class="site-footer__link">Преимущества студии</a></li>
-                    <li><a href="index.html#popular" class="site-footer__link">Популярные решения</a></li>
-                    <li><a href="index.html#contacts" class="site-footer__link">Связаться с нами</a></li>
+                    <li><a href="catalog.html" class="site-footer__link">Выбрать решение</a></li>
+                    <li><a href="order.html" class="site-footer__link">Оформить заказ</a></li>
+                    <li><a href="about.html" class="site-footer__link">О студии</a></li>
                 </ul>
             </div>
 
             <div class="site-footer__col">
-                <h2 class="site-footer__title">Контакты</h2>
+                <h2 class="site-footer__title">Связь и офис</h2>
                 <address class="site-footer__contacts">
-                    <p><a href="tel:+79990000000" class="site-footer__link">+7 (999) 000-00-00</a></p>
-                    <p><a href="mailto:hello@mikoverr.studio" class="site-footer__link">hello@mikoverr.studio</a></p>
-                    <p>г. Москва, технопарк «Индустриальный»</p>
+                    <p>Адрес: г. Москва, технопарк «Индустриальный», 408</p>
+                    <p>Телефон: <a href="tel:+79990000000" class="site-footer__link">+7 (999) 000-00-00</a></p>
+                    <p>Режим работы: Пн–Пт, 10:00 — 20:00</p>
+                    <p>Почта: <a href="mailto:hello@mikoverr.studio" class="site-footer__link">hello@mikoverr.studio</a>
+                    </p>
+                    <p>Соцсети: <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="site-footer__link">Telegram</a> · <a
+                            href="https://vk.com" target="_blank" rel="noopener noreferrer" class="site-footer__link">VK</a></p>
                 </address>
             </div>
         </div>
     </footer>
-
-    <a href="#" class="button-to-top" id="btnToTop" aria-label="Вернуться наверх страницы">↑</a>
 </body>
 
 </html>

@@ -61,7 +61,6 @@ body.site-body {
     align-items: stretch;
 }
 
-.product-view,
 .order-layout,
 .contacts-grid {
     grid-template-columns: 1fr;
@@ -131,10 +130,16 @@ body.site-body {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .button-to-top {
-        right: 32px;
+        .button-to-top,
+        .chat-widget {
+            right: 32px;
+        }
+        .button-to-top {
         bottom: 32px;
     }
+.chat-widget {
+    bottom: 88px;
+}
 }
 
 @media (min-width: 1024px) {
@@ -162,7 +167,6 @@ body.site-body {
         order: initial;
     }
 
-    .product-view,
     .order-layout,
     .contacts-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
