@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Контакты интернет-магазина коммерческих IT-решений mikoverr's studio.">
+    <meta name="description" content="Контакты интернет-магазина mikoverr's studio и интерактивная карта Яндекса.">
     <title>Контакты — mikoverr's studio</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
@@ -29,7 +29,6 @@
                     <li class="site-nav__item"><a href="index.html" class="site-nav__link">Главная</a></li>
                     <li class="site-nav__item"><a href="catalog.html" class="site-nav__link">Каталог</a></li>
                     <li class="site-nav__item"><a href="about.html" class="site-nav__link">О нас</a></li>
-                    <li class="site-nav__item"><a href="order.html" class="site-nav__link">Заказ / Бриф</a></li>
                     <li class="site-nav__item"><a href="contacts.html" class="site-nav__link site-nav__link--active"
                             aria-current="page">Контакты</a></li>
                     <li class="site-nav__item"><a href="index.html#advantages" class="site-nav__link">Преимущества</a>
@@ -40,8 +39,17 @@
             </nav>
 
             <div class="site-header__actions">
-                <button type="button" class="button button--secondary site-header__btn" id="themeToggleBtn">Тема</button>
-                <a href="order.html" class="button button--primary site-header__btn" id="headerCartLink">Корзина (0)</a>
+                <button type="button" class="button button--secondary button--icon" id="themeToggleBtn"
+                    aria-label="Переключить тему оформления" title="Переключить тему">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path
+                            d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41">
+                        </path>
+                    </svg>
+                </button>
+                <a href="catalog.html#cart-section" class="button button--primary button--small" id="headerCartLink">Корзина (0)</a>
             </div>
         </div>
     </header>
@@ -55,32 +63,30 @@
                 </ol>
             </nav>
             <h1 class="page-intro__title">Контакты mikoverr's studio</h1>
-            <p class="page-intro__subtitle">Свяжитесь с командой по вопросам покупки готовых решений и разработки.</p>
+            <p class="page-intro__subtitle">Свяжитесь с командой по вопросам покупки решений и разработки.</p>
         </section>
 
         <section class="contacts-section section-container">
             <div class="contacts-grid">
                 <div class="contacts-info">
                     <article class="contact-card">
-                        <div class="contact-card__content">
-                            <h2 class="contact-card__title">Офис и связь</h2>
-                            <address class="contact-card__address">
-                                <p>Адрес: г. Москва, технопарк «Индустриальный», 408</p>
-                                <p>Телефон: <a href="tel:+79990000000" class="contact-card__link">+7 (999) 000-00-00</a>
-                                </p>
-                                <p>Режим работы: Пн–Пт, 10:00 — 20:00</p>
-                                <p>Почта: <a href="mailto:hello@mikoverr.studio" class="contact-card__link">hello@mikoverr.studio</a></p>
-                                <p>Соцсети: <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="contact-card__link">Telegram</a> ·
-                                    <a href="https://vk.com" target="_blank" rel="noopener noreferrer" class="contact-footer__link">VK</a>
-                                </p>
+                        <h2 class="contact-card__title">Офис и интерактивная карта Яндекса</h2>
+                        <address class="contact-card__address">
+                            <p>Адрес: г. Москва, технопарк «Индустриальный», 408</p>
+                            <p>Телефон: <a href="tel:+79990000000" class="site-footer__link">+7 (999) 000-00-00</a></p>
+                            <p>Режим работы: Пн–Пт, 10:00 — 20:00</p>
+                            <p>Почта: <a href="mailto:hello@mikoverr.studio" class="site-footer__link">hello@mikoverr.studio</a></p>
                             </address>
+<div class="map-box" style="margin-top: 16px;">
+    <iframe class="map-box__frame" src="https://yandex.ru/map-widget/v1/?ll=37.617635%2C55.755814&z=12"
+        title="Интерактивная карта Яндекса — mikoverr's studio" loading="lazy"></iframe>
                         </div>
                     </article>
                 </div>
 
                 <div class="contacts-feedback">
                     <div class="feedback-card">
-                        <h2 class="feedback-card__title">Обратная связь</h2>
+                        <h2 class="feedback-card__title">Форма обратной связи</h2>
                         <form id="feedbackForm" class="feedback-form" method="POST" action="#">
                             <div class="form-group">
                                 <label for="fbName" class="form-label">Имя <span class="required-star">*</span></label>
@@ -105,7 +111,7 @@
     </main>
 
     <div class="store-toast" id="storeToast" role="status" aria-live="polite"></div>
-    
+
     <aside class="chat-widget" aria-label="Виджет-чат студии">
         <div class="chat-widget__panel" id="chatPanel">
             <div class="chat-widget__header">Чат с mikoverr's studio</div>
@@ -120,50 +126,55 @@
         </div>
         <button type="button" class="chat-widget__toggle" id="chatToggleBtn" aria-expanded="false">Чат студии</button>
     </aside>
-    
+
     <a href="#" class="button-to-top" id="btnToTop" aria-label="Наверх">↑</a>
 
     <footer class="site-footer">
         <div class="site-footer__container">
             <div class="site-footer__col">
                 <a href="index.html" class="site-footer__logo"><span>MS</span> mikoverr's studio</a>
-                <p class="site-footer__about">Интернет-магазин коммерческих IT-решений и заказной разработки.</p>
-                <p class="site-footer__copyright">&copy; 2026 mikoverr's studio. Все права защищены.</p>
+                <p class="site-footer__about">Интернет-магазин коммерческих IT-решений и цифровых продуктов для бизнеса.
+                </p>
             </div>
 
             <div class="site-footer__col">
-                <h2 class="site-footer__title">Разделы магазина</h2>
+                <h2 class="site-footer__title">Страницы магазина</h2>
                 <ul class="site-footer__links">
                     <li><a href="index.html" class="site-footer__link">Главная</a></li>
                     <li><a href="catalog.html" class="site-footer__link">Каталог</a></li>
                     <li><a href="about.html" class="site-footer__link">О нас</a></li>
-                    <li><a href="order.html" class="site-footer__link">Заказ / Бриф</a></li>
                     <li><a href="contacts.html" class="site-footer__link">Контакты</a></li>
                 </ul>
             </div>
 
             <div class="site-footer__col">
-                <h2 class="site-footer__title">Покупателям</h2>
-                <ul class="site-footer__links">
-                    <li><a href="catalog.html" class="site-footer__link">Выбрать решение</a></li>
-                    <li><a href="order.html" class="site-footer__link">Оформить заказ</a></li>
-                    <li><a href="about.html" class="site-footer__link">О студии</a></li>
-                </ul>
-            </div>
-
-            <div class="site-footer__col">
-                <h2 class="site-footer__title">Связь и офис</h2>
+                <h2 class="site-footer__title">Контакты студии</h2>
                 <address class="site-footer__contacts">
                     <p>Адрес: г. Москва, технопарк «Индустриальный», 408</p>
                     <p>Телефон: <a href="tel:+79990000000" class="site-footer__link">+7 (999) 000-00-00</a></p>
                     <p>Режим работы: Пн–Пт, 10:00 — 20:00</p>
                     <p>Почта: <a href="mailto:hello@mikoverr.studio" class="site-footer__link">hello@mikoverr.studio</a>
                     </p>
-                    <p>Соцсети: <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="site-footer__link">Telegram</a> · <a
-                            href="https://vk.com" target="_blank" rel="noopener noreferrer" class="site-footer__link">VK</a></p>
+                    <div class="site-footer__socials">
+                        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Telegram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M21.5 3.5L2.5 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 11.2-7.1c.5-.3 1-.1.6.2l-9.1 8.2-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L22.9 4.7c.3-1.1-.4-1.6-1.4-1.2z" />
+                            </svg>
+                        </a>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z" />
+                            </svg>
+                        </a>
+                    </div>
                 </address>
             </div>
         </div>
+<div class="site-footer__bottom">
+    <p>&copy; 2026 mikoverr's studio. Все права защищены.</p>
+</div>
     </footer>
 </body>
 

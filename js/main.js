@@ -29,7 +29,7 @@ function createProductSummary(item) {
 }
 
 const productSummary = createProductSummary(product);
-console.log('Скидка:', formatPrice(calculateDiscount(product.price, product.discountPercent)));
+console.log('Размер скидки:', formatPrice(calculateDiscount(product.price, product.discountPercent)));
 console.log('Итоговая цена:', formatPrice(calculateFinalPrice(product.price, product.discountPercent)));
 console.log(productSummary);
 
@@ -65,7 +65,7 @@ if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', () => {
         const nextTheme = document.body.classList.contains('theme-light') ? 'dark' : 'light';
         applyStoreTheme(nextTheme);
-        showStoreToast(`Тема переключена: ${nextTheme === 'light' ? 'светлая' : 'тёмная Google'}`);
+        showStoreToast(`Тема: ${nextTheme === 'light' ? 'светлая' : 'тёмная Google'}`);
     });
 }
 
@@ -80,7 +80,7 @@ if (promoForm && promoInput && promoStatus) {
         if (PROMO_CODES[code]) {
             activePromoCode = code;
             promoStatus.textContent = `Промокод ${code} применён (скидка ${Math.round(PROMO_CODES[code] * 100)}%).`;
-            showStoreToast(`Промокод ${code} активирован`);
+            showStoreToast(`Промокод ${code} применён`);
         } else {
             activePromoCode = '';
             promoStatus.textContent = 'Неизвестный промокод. Используйте MIKOV-15 или START-10.';
@@ -138,7 +138,7 @@ if (fastOrderForm && fastOrderDialog) {
         }
         fastOrderForm.reset();
         fastOrderDialog.close();
-        showStoreToast('Заявка принята! Менеджер свяжется с вами.');
+        showStoreToast('Заявка отправлена!');
     });
 }
 
