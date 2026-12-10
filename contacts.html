@@ -4,12 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Контакты студии mikoverr's studio: адрес офиса, телефоны, электронная почта и форма обратной связи.">
+    <meta name="description" content="Контакты интернет-магазина коммерческих IT-решений mikoverr's studio.">
     <title>Контакты — mikoverr's studio</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <script src="js/data.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/cart.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 
@@ -26,16 +27,21 @@
             <nav class="site-nav" aria-label="Основное меню">
                 <ul class="site-nav__list">
                     <li class="site-nav__item"><a href="index.html" class="site-nav__link">Главная</a></li>
-                    <li class="site-nav__item"><a href="catalog.html" class="site-nav__link">Каталог решений</a></li>
-                    <li class="site-nav__item"><a href="product.html" class="site-nav__link">Кейс дня</a></li>
-                    <li class="site-nav__item"><a href="order.html" class="site-nav__link">Оставить бриф</a></li>
+                    <li class="site-nav__item"><a href="catalog.html" class="site-nav__link">Каталог</a></li>
+                    <li class="site-nav__item"><a href="about.html" class="site-nav__link">О нас</a></li>
+                    <li class="site-nav__item"><a href="order.html" class="site-nav__link">Заказ / Бриф</a></li>
                     <li class="site-nav__item"><a href="contacts.html" class="site-nav__link site-nav__link--active"
                             aria-current="page">Контакты</a></li>
+                    <li class="site-nav__item"><a href="index.html#advantages" class="site-nav__link">Преимущества</a>
+                    </li>
+                    <li class="site-nav__item"><a href="index.html#popular" class="site-nav__link">Хиты каталога</a>
+                    </li>
                 </ul>
             </nav>
 
             <div class="site-header__actions">
-                <a href="order.html" class="button button--primary site-header__btn">Заказать проект</a>
+                <button type="button" class="button button--secondary site-header__btn" id="themeToggleBtn">Тема</button>
+                <a href="order.html" class="button button--primary site-header__btn" id="headerCartLink">Корзина (0)</a>
             </div>
         </div>
     </header>
@@ -48,114 +54,49 @@
                     <li class="breadcrumbs__item" aria-current="page">Контакты</li>
                 </ol>
             </nav>
-            <h1 class="page-intro__title">Контакты и связь со студией</h1>
-            <p class="page-intro__subtitle">Обсудим ваш проект онлайн или на встрече в офисе mikoverr's studio.</p>
+            <h1 class="page-intro__title">Контакты mikoverr's studio</h1>
+            <p class="page-intro__subtitle">Свяжитесь с командой по вопросам покупки готовых решений и разработки.</p>
         </section>
 
         <section class="contacts-section section-container">
             <div class="contacts-grid">
                 <div class="contacts-info">
                     <article class="contact-card">
-                        <div class="contact-card__icon" aria-hidden="true">📍</div>
                         <div class="contact-card__content">
-                            <h2 class="contact-card__title">Офис разработки mikoverr's studio</h2>
+                            <h2 class="contact-card__title">Офис и связь</h2>
                             <address class="contact-card__address">
-                                <p>г. Москва, технопарк «Индустриальный», офис 408</p>
-                                <p><strong>График работы:</strong> Пн–Пт с 10:00 до 20:00</p>
-                                <p><strong>Формат встреч:</strong> Очные встречи по записи и видеозвонки</p>
+                                <p>Адрес: г. Москва, технопарк «Индустриальный», 408</p>
+                                <p>Телефон: <a href="tel:+79990000000" class="contact-card__link">+7 (999) 000-00-00</a>
+                                </p>
+                                <p>Режим работы: Пн–Пт, 10:00 — 20:00</p>
+                                <p>Почта: <a href="mailto:hello@mikoverr.studio" class="contact-card__link">hello@mikoverr.studio</a></p>
+                                <p>Соцсети: <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="contact-card__link">Telegram</a> ·
+                                    <a href="https://vk.com" target="_blank" rel="noopener noreferrer" class="contact-footer__link">VK</a>
+                                </p>
                             </address>
                         </div>
                     </article>
-
-                    <article class="contact-card">
-                        <div class="contact-card__icon" aria-hidden="true">📞</div>
-                        <div class="contact-card__content">
-                            <h2 class="contact-card__title">Телефоны для связи</h2>
-                            <ul class="contact-card__list">
-                                <li>Коммерческий отдел: <a href="tel:+79990000000" class="contact-card__link">+7 (999)
-                                        000-00-00</a></li>
-                                <li>Партнёрство и подряд: <a href="tel:+79990000001" class="contact-card__link">+7 (999)
-                                        000-00-01</a></li>
-                                <li>Сопровождение и SLA: <a href="tel:+79990000002" class="contact-card__link">+7 (999)
-                                        000-00-02</a></li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <article class="contact-card">
-                        <div class="contact-card__icon" aria-hidden="true">✉️</div>
-                        <div class="contact-card__content">
-                            <h2 class="contact-card__title">Электронная почта</h2>
-                            <ul class="contact-card__list">
-                                <li>Новые проекты: <a href="mailto:hello@mikoverr.studio"
-                                        class="contact-card__link">hello@mikoverr.studio</a></li>
-                                <li>Документы и договоры: <a href="mailto:docs@mikoverr.studio"
-                                        class="contact-card__link">docs@mikoverr.studio</a></li>
-                                <li>Карьера в студии: <a href="mailto:hr@mikoverr.studio"
-                                        class="contact-card__link">hr@mikoverr.studio</a></li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <div class="map-placeholder">
-                        <div class="map-placeholder__inner">
-                            <span class="map-placeholder__pin" aria-hidden="true">📍</span>
-                            <h2 class="map-placeholder__title">Схема проезда к mikoverr's studio</h2>
-                            <p class="map-placeholder__text">5 минут пешком от метро, пропуск оформляется по заявке.</p>
-                            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
-                                class="button button--secondary button--small">Открыть на картах ↗</a>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="contacts-feedback">
                     <div class="feedback-card">
-                        <h2 class="feedback-card__title">Написать сообщение</h2>
-                        <p class="feedback-card__desc">Задайте вопрос по стеку, этапам разработки или договоритесь о
-                            созвоне.</p>
+                        <h2 class="feedback-card__title">Обратная связь</h2>
                         <form id="feedbackForm" class="feedback-form" method="POST" action="#">
                             <div class="form-group">
-                                <label for="fbName" class="form-label">Ваше имя <span
-                                        class="required-star">*</span></label>
-                                <input type="text" id="fbName" name="name" class="form-input" placeholder="Сергей"
-                                    required>
+                                <label for="fbName" class="form-label">Имя <span class="required-star">*</span></label>
+                                <input type="text" id="fbName" name="name" class="form-input" required>
                             </div>
-
                             <div class="form-group">
-                                <label for="fbEmail" class="form-label">Электронный адрес <span
+                                <label for="fbEmail" class="form-label">E-mail <span
                                         class="required-star">*</span></label>
-                                <input type="email" id="fbEmail" name="email" class="form-input"
-                                    placeholder="sergey@company.ru" required>
+                                <input type="email" id="fbEmail" name="email" class="form-input" required>
                             </div>
-
                             <div class="form-group">
-                                <label for="fbTopic" class="form-label">Тема обращения <span
+                                <label for="fbMessage" class="form-label">Сообщение <span
                                         class="required-star">*</span></label>
-                                <select id="fbTopic" name="topic" class="form-select" required>
-                                    <option value="project">Оценка нового IT-проекта</option>
-                                    <option value="stack">Выбор стека и архитектуры</option>
-                                    <option value="support">Поддержка и развитие текущего продукта</option>
-                                    <option value="partnership">Партнёрство и субподряд</option>
-                                </select>
+                                <textarea id="fbMessage" name="message" class="form-textarea" rows="4" required></textarea>
                             </div>
-
-                            <div class="form-group">
-                                <label for="fbMessage" class="form-label">Текст сообщения <span
-                                        class="required-star">*</span></label>
-                                <textarea id="fbMessage" name="message" class="form-textarea" rows="5"
-                                    placeholder="Опишите ваш вопрос..." required></textarea>
-                            </div>
-
-                            <div class="form-group form-group--checkbox">
-                                <label for="fbAgreement" class="form-checkbox-label">
-                                    <input type="checkbox" id="fbAgreement" name="agreement" required checked>
-                                    <span>Я согласен на обработку персональных данных <span
-                                            class="required-star">*</span></span>
-                                </label>
-                            </div>
-
-                            <button type="submit" class="button button--primary button--large button--block">Отправить
-                                обращение</button>
+                            <button type="submit" class="button button--primary button--large button--block">Отправить</button>
                         </form>
                     </div>
                 </div>
@@ -163,47 +104,67 @@
         </section>
     </main>
 
+    <div class="store-toast" id="storeToast" role="status" aria-live="polite"></div>
+    
+    <aside class="chat-widget" aria-label="Виджет-чат студии">
+        <div class="chat-widget__panel" id="chatPanel">
+            <div class="chat-widget__header">Чат с mikoverr's studio</div>
+            <div class="chat-widget__log" id="chatLog">
+                <p class="chat-widget__msg">mikoverr's studio: Напишите нам, если нужен быстрый ответ.</p>
+            </div>
+            <form class="chat-widget__form" id="chatForm">
+                <label for="chatInput" class="skip-link">Сообщение в чат</label>
+                <input id="chatInput" type="text" class="filter-input" placeholder="Ваш вопрос...">
+                <button type="submit" class="button button--primary button--small">→</button>
+            </form>
+        </div>
+        <button type="button" class="chat-widget__toggle" id="chatToggleBtn" aria-expanded="false">Чат студии</button>
+    </aside>
+    
+    <a href="#" class="button-to-top" id="btnToTop" aria-label="Наверх">↑</a>
+
     <footer class="site-footer">
         <div class="site-footer__container">
             <div class="site-footer__col">
                 <a href="index.html" class="site-footer__logo"><span>MS</span> mikoverr's studio</a>
-                <p class="site-footer__about">Студия разработки коммерческих IT-проектов из разных сфер. Проект КР №4.
-                </p>
+                <p class="site-footer__about">Интернет-магазин коммерческих IT-решений и заказной разработки.</p>
                 <p class="site-footer__copyright">&copy; 2026 mikoverr's studio. Все права защищены.</p>
             </div>
 
             <div class="site-footer__col">
-                <h2 class="site-footer__title">Навигация</h2>
+                <h2 class="site-footer__title">Разделы магазина</h2>
                 <ul class="site-footer__links">
                     <li><a href="index.html" class="site-footer__link">Главная</a></li>
-                    <li><a href="catalog.html" class="site-footer__link">Каталог решений</a></li>
-                    <li><a href="product.html" class="site-footer__link">Кейс дня</a></li>
-                    <li><a href="order.html" class="site-footer__link">Оставить бриф</a></li>
+                    <li><a href="catalog.html" class="site-footer__link">Каталог</a></li>
+                    <li><a href="about.html" class="site-footer__link">О нас</a></li>
+                    <li><a href="order.html" class="site-footer__link">Заказ / Бриф</a></li>
                     <li><a href="contacts.html" class="site-footer__link">Контакты</a></li>
                 </ul>
             </div>
 
             <div class="site-footer__col">
-                <h2 class="site-footer__title">Якоря главной</h2>
+                <h2 class="site-footer__title">Покупателям</h2>
                 <ul class="site-footer__links">
-                    <li><a href="index.html#advantages" class="site-footer__link">Преимущества</a></li>
-                    <li><a href="index.html#popular" class="site-footer__link">Популярные решения</a></li>
-                    <li><a href="index.html#contacts" class="site-footer__link">Связаться с нами</a></li>
+                    <li><a href="catalog.html" class="site-footer__link">Выбрать решение</a></li>
+                    <li><a href="order.html" class="site-footer__link">Оформить заказ</a></li>
+                    <li><a href="about.html" class="site-footer__link">О студии</a></li>
                 </ul>
             </div>
 
             <div class="site-footer__col">
-                <h2 class="site-footer__title">Прямые контакты</h2>
+                <h2 class="site-footer__title">Связь и офис</h2>
                 <address class="site-footer__contacts">
-                    <p><a href="tel:+79990000000" class="site-footer__link">+7 (999) 000-00-00</a></p>
-                    <p><a href="mailto:hello@mikoverr.studio" class="site-footer__link">hello@mikoverr.studio</a></p>
-                    <p>Пн–Пт: 10:00 — 20:00</p>
+                    <p>Адрес: г. Москва, технопарк «Индустриальный», 408</p>
+                    <p>Телефон: <a href="tel:+79990000000" class="site-footer__link">+7 (999) 000-00-00</a></p>
+                    <p>Режим работы: Пн–Пт, 10:00 — 20:00</p>
+                    <p>Почта: <a href="mailto:hello@mikoverr.studio" class="site-footer__link">hello@mikoverr.studio</a>
+                    </p>
+                    <p>Соцсети: <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="site-footer__link">Telegram</a> · <a
+                            href="https://vk.com" target="_blank" rel="noopener noreferrer" class="site-footer__link">VK</a></p>
                 </address>
             </div>
         </div>
     </footer>
-
-    <a href="#" class="button-to-top" id="btnToTop" aria-label="Наверх">↑</a>
 </body>
 
 </html>
