@@ -18,14 +18,14 @@
 <body class="site-body">
     <a class="skip-link" href="#main">Перейти к основному содержимому</a>
 
-    <header class="site-header">
+    <header class="site-header" aria-label="Шапка сайта">
         <div class="site-header__container">
             <a href="index.html" class="site-header__logo" aria-label="mikoverr's studio Главная">
                 <span class="site-header__logo-icon">MS</span>
                 <span class="site-header__logo-text">mikoverr's studio</span>
             </a>
 
-            <nav class="site-nav" aria-label="Основное меню">
+            <nav class="site-nav" aria-label="Основная навигация">
                 <ul class="site-nav__list">
                     <li class="site-nav__item"><a href="index.html" class="site-nav__link site-nav__link--active"
                             aria-current="page">Главная</a></li>
@@ -54,8 +54,8 @@
         </div>
     </header>
 
-    <main id="main" class="main-content">
-        <section class="hero-banner">
+    <main id="main" class="main-content" aria-label="Основное содержимое главной страницы">
+        <section class="hero-banner" aria-label="Главный баннер магазина">
             <div class="hero-banner__inner">
                 <div class="hero-banner__content">
                     <span class="badge badge--primary hero-banner__badge">Интернет-магазин IT-решений</span>
@@ -76,8 +76,10 @@
                         <picture>
                             <source media="(min-width: 1024px)" srcset="images/hero-desktop.svg">
                             <source media="(min-width: 768px)" srcset="images/hero-tablet.svg">
-                            <img src="images/hero-mobile.svg" alt="Витрина коммерческих IT-решений mikoverr's studio" width="600" height="400"
-                                class="hero-banner__image" onerror="this.src='https://placehold.co/600x400/1e1f20/8ab4f8?text=mikoverr%27s+store'">
+                            <img src="images/hero-mobile.svg"
+                                alt="Витрина коммерческих IT-решений и цифровых продуктов студии mikoverr's studio. Показывает модульный подход к запуску веб-платформ, CRM и сервисов автоматизации. Подходит для компаний из разных отраслей бизнеса."
+                                width="600" height="400" class="hero-banner__image"
+                                onerror="this.src='https://placehold.co/600x400/1e1f20/8ab4f8?text=mikoverr%27s+store'">
                         </picture>
                         <div class="hero-banner__floating-tag">Старт от 3 недель</div>
                     </div>
@@ -110,20 +112,21 @@
                         <button type="submit" class="button button--secondary button--small">Применить промокод</button>
                     </form>
                     <p class="js-message" id="promoStatus" style="margin-top: 8px;"></p>
-<div class="table-panel">
-    <h3 class="table-panel__title">Таблица сравнения решений</h3>
-    <div data-compare-panel></div>
-</div>
 
-<div class="table-panel">
-    <h3 class="table-panel__title">Таблица корзины заказа</h3>
-    <div data-cart-table></div>
-</div>
+                    <div class="table-panel">
+                        <h3 class="table-panel__title">Таблица сравнения решений</h3>
+                        <div data-compare-panel></div>
+                    </div>
+
+                    <div class="table-panel">
+                        <h3 class="table-panel__title">Таблица корзины заказа</h3>
+                        <div data-cart-table></div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="advantages" class="features section-block">
+        <section id="advantages" class="features section-block" aria-label="Преимущества магазина">
             <div class="section-container">
                 <header class="section-header">
                     <span class="section-header__subtitle">Сервис магазина</span>
@@ -161,7 +164,7 @@
             </div>
         </section>
 
-        <section id="popular" class="popular-products section-block section-block--alt">
+        <section id="popular" class="popular-products section-block section-block--alt" aria-label="Популярные решения">
             <div class="section-container">
                 <header class="section-header">
                     <span class="section-header__subtitle">Витрина</span>
@@ -176,8 +179,8 @@
                             <img src="images/web-platform-640.svg"
                                 srcset="images/web-platform-480.svg 480w, images/web-platform-640.svg 640w, images/web-platform-960.svg 960w"
                                 sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                                alt="B2B / B2C Веб-платформа и кабинет" width="640" height="480" loading="lazy"
-                                class="product-card__img"
+                                alt="Карточка коммерческой веб-платформы B2B и B2C с личным кабинетом. Включает каталог услуг, разграничение ролей и интеграцию онлайн-оплаты. Позволяет быстро запустить продажи в сети."
+                                width="640" height="480" loading="lazy" class="product-card__img"
                                 onerror="this.removeAttribute('srcset'); this.src='https://placehold.co/400x300/282a2c/8ab4f8?text=Web+Platform'">
                         </div>
                         <div class="product-card__body">
@@ -201,8 +204,9 @@
                     <article class="product-card">
                         <span class="product-card__badge product-card__badge--sale">-15%</span>
                         <div class="product-card__image-box">
-                            <img src="images/crm-erp.svg" alt="CRM / ERP и автоматизация учёта" width="640" height="480" loading="lazy"
-                                class="product-card__img"
+                            <img src="images/crm-erp.svg"
+                                alt="Иллюстрация системы CRM и ERP для автоматизации бизнес-учёта. Объединяет работу с заявками, остатками и аналитическими отчётами в одном интерфейсе. Помогает снизить ручную рутину отдела продаж и склада."
+                                width="640" height="480" loading="lazy" class="product-card__img"
                                 onerror="this.src='https://placehold.co/400x300/282a2c/f28b82?text=CRM+%26+ERP'">
                         </div>
                         <div class="product-card__body">
@@ -226,8 +230,9 @@
                     <article class="product-card">
                         <span class="product-card__badge product-card__badge--new">Новинка</span>
                         <div class="product-card__image-box">
-                            <img src="images/mobile-app.svg" alt="Мобильное приложение клиента и курьера" width="640" height="480" loading="lazy"
-                                class="product-card__img"
+                            <img src="images/mobile-app.svg"
+                                alt="Иллюстрация мобильного приложения для клиентов и выездных сотрудников. Поддерживает push-уведомления, отслеживание статусов и синхронизацию с серверным API. Подходит для сервисных компаний и доставки."
+                                width="640" height="480" loading="lazy" class="product-card__img"
                                 onerror="this.src='https://placehold.co/400x300/282a2c/81c995?text=Mobile+App'">
                         </div>
                         <div class="product-card__body">
@@ -254,7 +259,7 @@
             </div>
         </section>
 
-        <section id="contacts" class="about-section section-block">
+        <section id="contacts" class="about-section section-block" aria-label="Быстрая заявка и контакты">
             <div class="section-container">
                 <div class="banner-cta">
                     <div class="banner-cta__content">
@@ -320,7 +325,7 @@
 
     <a href="#" class="button-to-top" id="btnToTop" aria-label="Наверх">↑</a>
 
-    <footer class="site-footer">
+    <footer class="site-footer" aria-label="Подвал сайта">
         <div class="site-footer__container">
             <div class="site-footer__col">
                 <a href="index.html" class="site-footer__logo"><span>MS</span> mikoverr's studio</a>
@@ -363,9 +368,10 @@
                 </address>
             </div>
         </div>
-<div class="site-footer__bottom">
-    <p>&copy; 2026 mikoverr's studio. Все права защищены.</p>
-</div>
+
+        <div class="site-footer__bottom">
+            <p>&copy; 2026 mikoverr's studio. Все права защищены.</p>
+        </div>
     </footer>
 </body>
 

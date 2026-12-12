@@ -247,34 +247,52 @@ function renderStoreState() {
 }
 
 function initStoreCatalogControls() {
-    const searchInput = document.getElementById('siteSearchInput');
-    const cards = Array.from(document.querySelectorAll('[data-searchable-card]'));
-    const searchCountEl = document.querySelector('[data-search-count]');
+    const searchInput = document.getElementById('catalogSearchInput');
+    const categoryCheckboxes = Array.from(document.querySelectorAll('[data-category-filter]'));
+    const cards = Array.from(document.querySelectorAll('[data-catalog-card]'));
+    const countEl = document.querySelector('[data-catalog-count]');
 
-    if (!searchInput || cards.length === 0) {
+    if (cards.length === 0) {
         return;
     }
 
-    function applySearch() {
-        const q = searchInput.value.trim().toLowerCase();
+    function updateCatalogView() {
+        const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        const checkedCategories = categoryCheckboxes
+            .filter((cb) => cb.checked)
+            .map((cb) => cb.dataset.categoryFilter);
+
         let visibleCount = 0;
 
         cards.forEach((card) => {
-            const hay = (card.dataset.searchText || card.textContent || '').toLowerCase();
-            const matches = q === '' || hay.includes(q);
-            card.hidden = !matches;
-            if (matches) {
+            const cardCategory = card.dataset.category || '';
+            const cardTitle = (card.dataset.title || card.textContent || '').toLowerCase();
+
+            const matchesCategory =
+                checkedCategories.length === 0 ? false : checkedCategories.includes(cardCategory);
+            const matchesSearch = query === '' || cardTitle.includes(query);
+
+            const isVisible = matchesCategory && matchesSearch;
+            card.hidden = !isVisible;
+            if (isVisible) {
                 visibleCount += 1;
             }
         });
 
-        if (searchCountEl) {
-            searchCountEl.textContent = `Найдено решений: ${visibleCount}`;
+        if (countEl) {
+            countEl.textContent = `Найдено решений: ${visibleCount}`;
         }
     }
 
-    searchInput.addEventListener('input', applySearch);
-    applySearch();
+    if (searchInput) {
+        searchInput.addEventListener('input', updateCatalogView);
+    }
+
+    categoryCheckboxes.forEach((cb) => {
+        cb.addEventListener('change', updateCatalogView);
+    });
+
+    updateCatalogView();
 }
 
 function initStoreChatWidget() {

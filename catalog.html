@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Каталог коммерческих IT-решений интернет-магазина mikoverr's studio.">
+    <meta name="description"
+        content="Каталог из 8 коммерческих IT-решений интернет-магазина mikoverr's studio: поиск по каталогу, фильтрация чекбоксами, сравнение и корзина.">
     <title>Каталог — mikoverr's studio</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
@@ -17,14 +18,14 @@
 <body class="site-body">
     <a class="skip-link" href="#main">Перейти к основному содержимому</a>
 
-    <header class="site-header">
+    <header class="site-header" aria-label="Шапка сайта">
         <div class="site-header__container">
             <a href="index.html" class="site-header__logo" aria-label="mikoverr's studio Главная">
                 <span class="site-header__logo-icon">MS</span>
                 <span class="site-header__logo-text">mikoverr's studio</span>
             </a>
 
-            <nav class="site-nav" aria-label="Основное меню">
+            <nav class="site-nav" aria-label="Основная навигация">
                 <ul class="site-nav__list">
                     <li class="site-nav__item"><a href="index.html" class="site-nav__link">Главная</a></li>
                     <li class="site-nav__item"><a href="catalog.html" class="site-nav__link site-nav__link--active"
@@ -54,8 +55,8 @@
         </div>
     </header>
 
-    <main id="main" class="main-content">
-        <section class="page-intro section-container">
+    <main id="main" class="main-content" aria-label="Каталог коммерческих решений">
+        <section class="page-intro section-container" aria-label="Заголовок каталога">
             <nav class="breadcrumbs" aria-label="Хлебные крошки">
                 <ol class="breadcrumbs__list">
                     <li class="breadcrumbs__item"><a href="index.html" class="breadcrumbs__link">Главная</a></li>
@@ -63,29 +64,60 @@
                 </ol>
             </nav>
             <h1 class="page-intro__title">Каталог IT-решений магазина</h1>
-            <p class="page-intro__subtitle" data-search-count>Найдено решений: 4</p>
+            <p class="page-intro__subtitle" data-catalog-count>Найдено решений: 8</p>
         </section>
 
-        <section class="catalog-layout section-container">
-            <aside class="filter-panel" aria-label="Поиск и фильтры">
+        <section class="catalog-layout section-container" aria-label="Фильтры, поиск и список решений">
+            <aside class="filter-panel" aria-label="Поиск и фильтрация каталога">
                 <div class="filter-panel__card">
-                    <h2 class="filter-panel__heading">Поиск и фильтры</h2>
+                    <h2 class="filter-panel__heading">Поиск и фильтрация</h2>
+
                     <div class="filter-group">
-                        <label for="siteSearchInput" class="filter-group__title">Поиск по каталогу</label>
-                        <input id="siteSearchInput" type="search" class="filter-input" placeholder="Например: CRM, веб, API">
+                        <label for="catalogSearchInput" class="filter-group__title">Поиск по каталогу</label>
+                        <input id="catalogSearchInput" type="search" class="filter-input" placeholder="Название или ключевое слово...">
                     </div>
+<fieldset class="filter-group" style="border: 0;">
+    <legend class="filter-group__title">Фильтр по направлениям</legend>
+    <ul class="filter-group__list">
+        <li>
+            <label class="filter-checkbox">
+                <input type="checkbox" data-category-filter="web" checked>
+                <span>Веб-платформы</span>
+            </label>
+        </li>
+        <li>
+            <label class="filter-checkbox">
+                <input type="checkbox" data-category-filter="crm" checked>
+                <span>CRM / ERP</span>
+            </label>
+        </li>
+        <li>
+            <label class="filter-checkbox">
+                <input type="checkbox" data-category-filter="mobile" checked>
+                <span>Мобильные приложения</span>
+            </label>
+        </li>
+        <li>
+            <label class="filter-checkbox">
+                <input type="checkbox" data-category-filter="automation" checked>
+                <span>Автоматизация и API</span>
+            </label>
+        </li>
+    </ul>
+</fieldset>
+
                     <p class="js-message" data-cart-summary></p>
                 </div>
             </aside>
 
             <div class="catalog-content">
                 <div class="cards-grid">
-                    <article class="product-card" data-searchable-card
-                        data-search-text="веб-платформа кабинет каталог оплата api">
+                    <article class="product-card" data-catalog-card data-category="web" data-title="B2B / B2C Веб-платформа и кабинет">
                         <span class="product-card__badge product-card__badge--hit">Хит</span>
                         <div class="product-card__image-box">
-                            <img src="images/web-platform-640.svg" alt="B2B / B2C Веб-платформа и кабинет" width="400" height="300" loading="lazy"
-                                class="product-card__img"
+                            <img src="images/web-platform-640.svg"
+                                alt="Карточка веб-платформы для B2B и B2C продаж с личным кабинетом клиента. Поддерживает каталог товаров и услуг, ролевую модель и приём оплат. Позволяет быстро запустить онлайн-канал продаж."
+                                width="400" height="300" loading="lazy" class="product-card__img"
                                 onerror="this.src='https://placehold.co/400x300/282a2c/8ab4f8?text=Web+Platform'">
                         </div>
                         <div class="product-card__body">
@@ -104,12 +136,12 @@
                         </div>
                     </article>
 
-                    <article class="product-card" data-searchable-card
-                        data-search-text="crm erp автоматизация учёт сделки склад">
+                    <article class="product-card" data-catalog-card data-category="crm" data-title="CRM / ERP и автоматизация учёта">
                         <span class="product-card__badge product-card__badge--sale">-15%</span>
                         <div class="product-card__image-box">
-                            <img src="images/crm-erp.svg" alt="CRM / ERP и автоматизация учёта" width="400" height="300"
-                                loading="lazy" class="product-card__img"
+                            <img src="images/crm-erp.svg"
+                                alt="Иллюстрация CRM и ERP системы для учёта сделок и складских остатков. Формирует отчётность и дашборды ключевых метрик в реальном времени. Помогает ускорить обработку заявок."
+                                width="400" height="300" loading="lazy" class="product-card__img"
                                 onerror="this.src='https://placehold.co/400x300/282a2c/f28b82?text=CRM+%26+ERP'">
                         </div>
                         <div class="product-card__body">
@@ -128,12 +160,13 @@
                         </div>
                     </article>
 
-                    <article class="product-card" data-searchable-card
-                        data-search-text="мобильное приложение клиент курьер push трекинг">
+                    <article class="product-card" data-catalog-card data-category="mobile"
+                        data-title="Мобильное приложение клиента и курьера">
                         <span class="product-card__badge product-card__badge--new">Новинка</span>
                         <div class="product-card__image-box">
-                            <img src="images/mobile-app.svg" alt="Мобильное приложение клиента и курьера" width="400"
-                                height="300" loading="lazy" class="product-card__img"
+                            <img src="images/mobile-app.svg"
+                                alt="Иллюстрация мобильного приложения для клиентов и курьерской службы. Обеспечивает push-уведомления, геопозицию и актуальный статус заказов. Удобно для сервисного и торгового бизнеса."
+                                width="400" height="300" loading="lazy" class="product-card__img"
                                 onerror="this.src='https://placehold.co/400x300/282a2c/81c995?text=Mobile+App'">
                         </div>
                         <div class="product-card__body">
@@ -152,9 +185,11 @@
                         </div>
                     </article>
 
-                    <article class="product-card" data-searchable-card data-search-text="шина интеграций api telegram бот автоматизация">
+                    <article class="product-card" data-catalog-card data-category="automation"
+                        data-title="Шина интеграций API и Telegram-сервис">
                         <div class="product-card__image-box">
-                            <img src="images/api-integration.svg" alt="Шина интеграций API и Telegram-сервис"
+                            <img src="images/api-integration.svg"
+                                alt="Схема шины интеграций API и уведомлений в Telegram для бизнеса. Связывает учётные системы, платёжные шлюзы и клиентские заявки. Снижает количество ошибок ручного ввода."
                                 width="400" height="300" loading="lazy" class="product-card__img"
                                 onerror="this.src='https://placehold.co/400x300/282a2c/8ab4f8?text=API+%26+Bots'">
                         </div>
@@ -169,6 +204,109 @@
                                     <button type="button" class="button button--primary button--small" data-add-solution="4">В корзину</button>
                                     <button type="button" class="button button--secondary button--small" data-fav-solution="4">★</button>
                                     <button type="button" class="button button--outline button--small" data-compare-solution="4">Сравнить</button>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </article>
+                                    
+                                    <article class="product-card" data-catalog-card data-category="web" data-title="BI-портал и аналитика продаж">
+                                        <div class="product-card__image-box">
+                                            <img src="images/analytics-bi.svg"
+                                                alt="Визуализация аналитического портала с графиками продаж и конверсий. Позволяет сравнивать периоды и выгружать отчёты по отделам. Помогает принимать решения на основе данных."
+                                                width="400" height="300" loading="lazy" class="product-card__img"
+                                                onerror="this.src='https://placehold.co/400x300/282a2c/fbbc04?text=BI+Portal'">
+                                        </div>
+                                        <div class="product-card__body">
+                                            <span class="product-card__category">Веб-платформы</span>
+                                            <h2 class="product-card__title">BI-портал и аналитика продаж</h2>
+                                            <p class="product-card__description">Сводные дашборды выручки, воронки конверсий, отчёты по
+                                                подразделениям и экспорт данных.</p>
+                                            <div class="product-card__footer">
+                                                <span class="product-card__price">230 000 ₽</span>
+                                                <div class="hero-banner__buttons">
+                                                    <button type="button" class="button button--primary button--small" data-add-solution="5">В
+                                                        корзину</button>
+                                                    <button type="button" class="button button--secondary button--small" data-fav-solution="5">★</button>
+                                                    <button type="button" class="button button--outline button--small"
+                                                        data-compare-solution="5">Сравнить</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </article>
+                                    
+                                    <article class="product-card" data-catalog-card data-category="crm"
+                                        data-title="Система управления заказами и складом WMS">
+                                        <div class="product-card__image-box">
+                                            <img src="images/wms-system.svg"
+                                                alt="Схема системы управления складом и заказами WMS для коммерческих компаний. Контролирует остатки, комплектацию и отгрузки в реальном времени. Подходит для ритейла и опта."
+                                                width="400" height="300" loading="lazy" class="product-card__img"
+                                                onerror="this.src='https://placehold.co/400x300/282a2c/8ab4f8?text=WMS+System'">
+                                        </div>
+                                        <div class="product-card__body">
+                                            <span class="product-card__category">CRM / ERP</span>
+                                            <h2 class="product-card__title">Система управления заказами и складом WMS</h2>
+                                            <p class="product-card__description">Учёт остатков, сборка заказов, штрихкодирование,
+                                                маршрутизация и контроль отгрузок.</p>
+                                            <div class="product-card__footer">
+                                                <span class="product-card__price">420 000 ₽</span>
+                                                <div class="hero-banner__buttons">
+                                                    <button type="button" class="button button--primary button--small" data-add-solution="6">В
+                                                        корзину</button>
+                                                    <button type="button" class="button button--secondary button--small" data-fav-solution="6">★</button>
+                                                    <button type="button" class="button button--outline button--small"
+                                                        data-compare-solution="6">Сравнить</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </article>
+                                    
+                                    <article class="product-card" data-catalog-card data-category="mobile"
+                                        data-title="Мобильное приложение для бронирования и сервисов">
+                                        <div class="product-card__image-box">
+                                            <img src="images/booking-app.svg"
+                                                alt="Макет мобильного приложения для онлайн-бронирования и сервисных записей. Позволяет клиентам выбирать время визита и получать напоминания. Удобно для салонов, клиник и студий."
+                                                width="400" height="300" loading="lazy" class="product-card__img"
+                                                onerror="this.src='https://placehold.co/400x300/282a2c/81c995?text=Booking+App'">
+                                        </div>
+                                        <div class="product-card__body">
+                                            <span class="product-card__category">Мобильные приложения</span>
+                                            <h2 class="product-card__title">Мобильное приложение для бронирования и сервисов</h2>
+                                            <p class="product-card__description">Онлайн-запись, календарь слотов, статусы заявок, оценки
+                                                исполнителей и уведомления.</p>
+                                            <div class="product-card__footer">
+                                                <span class="product-card__price">360 000 ₽</span>
+                                                <div class="hero-banner__buttons">
+                                                    <button type="button" class="button button--primary button--small" data-add-solution="7">В
+                                                        корзину</button>
+                                                    <button type="button" class="button button--secondary button--small" data-fav-solution="7">★</button>
+                                                    <button type="button" class="button button--outline button--small"
+                                                        data-compare-solution="7">Сравнить</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </article>
+                                    
+                                    <article class="product-card" data-catalog-card data-category="automation"
+                                        data-title="Сервис автоматизации документооборота и webhooks">
+                                        <div class="product-card__image-box">
+                                            <img src="images/doc-automation.svg"
+                                                alt="Схема сервиса автоматизации документов и обработки webhooks между сервисами. Автоматически формирует закрывающие документы и синхронизирует статусы. Снижает нагрузку на бухгалтерию и поддержку."
+                                                width="400" height="300" loading="lazy" class="product-card__img"
+                                                onerror="this.src='https://placehold.co/400x300/282a2c/fbbc04?text=Doc+Automation'">
+                                        </div>
+                                        <div class="product-card__body">
+                                            <span class="product-card__category">Автоматизация</span>
+                                            <h2 class="product-card__title">Сервис автоматизации документооборота и webhooks</h2>
+                                            <p class="product-card__description">Генерация счётов и актов, очереди событий, проверка
+                                                статусов и интеграция с внешними API.</p>
+                                            <div class="product-card__footer">
+                                                <span class="product-card__price">195 000 ₽</span>
+                                                <div class="hero-banner__buttons">
+                                                    <button type="button" class="button button--primary button--small" data-add-solution="8">В
+                                                        корзину</button>
+                                                    <button type="button" class="button button--secondary button--small" data-fav-solution="8">★</button>
+                                                    <button type="button" class="button button--outline button--small"
+                                                        data-compare-solution="8">Сравнить</button>
                                 </div>
                             </div>
                         </div>
@@ -176,17 +314,18 @@
                 </div>
 
                 <section class="table-panel" aria-labelledby="compareTitle">
-                    <h2 id="compareTitle" class="table-panel__title">Сравнение выбранных решений</h2>
+                    <h2 id="compareTitle" class="table-panel__title">Таблица сравнения выбранных решений</h2>
                     <div data-compare-panel></div>
                 </section>
-<section class="table-panel" id="cart-section" aria-labelledby="cartTitle">
-    <h2 id="cartTitle" class="table-panel__title">Корзина выбранных решений</h2>
-    <div data-cart-table></div>
-</section>
+
+                <section class="table-panel" id="cart-section" aria-labelledby="cartTitle">
+                    <h2 id="cartTitle" class="table-panel__title">Таблица корзины заказа</h2>
+                    <div data-cart-table></div>
+                    </section>
             </div>
         </section>
     </main>
-    
+
     <div class="store-toast" id="storeToast" role="status" aria-live="polite"></div>
 
     <aside class="chat-widget" aria-label="Виджет-чат студии">
@@ -206,7 +345,7 @@
 
     <a href="#" class="button-to-top" id="btnToTop" aria-label="Наверх">↑</a>
 
-    <footer class="site-footer">
+    <footer class="site-footer" aria-label="Подвал сайта">
         <div class="site-footer__container">
             <div class="site-footer__col">
                 <a href="index.html" class="site-footer__logo"><span>MS</span> mikoverr's studio</a>
@@ -249,9 +388,10 @@
                 </address>
             </div>
         </div>
-<div class="site-footer__bottom">
-    <p>&copy; 2026 mikoverr's studio. Все права защищены.</p>
-</div>
+
+        <div class="site-footer__bottom">
+            <p>&copy; 2026 mikoverr's studio. Все права защищены.</p>
+        </div>
     </footer>
 </body>
 
