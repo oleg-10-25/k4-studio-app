@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Контакты интернет-магазина mikoverr's studio и интерактивная карта Яндекса.">
+    <meta name="description"
+        content="Контакты интернет-магазина mikoverr's studio, карта с областями area и форма обратной связи.">
     <title>Контакты — mikoverr's studio</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
@@ -17,14 +18,14 @@
 <body class="site-body">
     <a class="skip-link" href="#main">Перейти к основному содержимому</a>
 
-    <header class="site-header">
+    <header class="site-header" aria-label="Шапка сайта">
         <div class="site-header__container">
             <a href="index.html" class="site-header__logo" aria-label="mikoverr's studio Главная">
                 <span class="site-header__logo-icon">MS</span>
                 <span class="site-header__logo-text">mikoverr's studio</span>
             </a>
 
-            <nav class="site-nav" aria-label="Основное меню">
+            <nav class="site-nav" aria-label="Основная навигация">
                 <ul class="site-nav__list">
                     <li class="site-nav__item"><a href="index.html" class="site-nav__link">Главная</a></li>
                     <li class="site-nav__item"><a href="catalog.html" class="site-nav__link">Каталог</a></li>
@@ -54,8 +55,8 @@
         </div>
     </header>
 
-    <main id="main" class="main-content">
-        <section class="page-intro section-container">
+    <main id="main" class="main-content" aria-label="Контакты студии и карта">
+        <section class="page-intro section-container" aria-label="Заголовок страницы контактов">
             <nav class="breadcrumbs" aria-label="Хлебные крошки">
                 <ol class="breadcrumbs__list">
                     <li class="breadcrumbs__item"><a href="index.html" class="breadcrumbs__link">Главная</a></li>
@@ -66,20 +67,31 @@
             <p class="page-intro__subtitle">Свяжитесь с командой по вопросам покупки решений и разработки.</p>
         </section>
 
-        <section class="contacts-section section-container">
+        <section class="contacts-section section-container" aria-label="Карта офиса и форма связи">
             <div class="contacts-grid">
                 <div class="contacts-info">
                     <article class="contact-card">
-                        <h2 class="contact-card__title">Офис и интерактивная карта Яндекса</h2>
+                        <h2 class="contact-card__title">Офис и карта</h2>
                         <address class="contact-card__address">
                             <p>Адрес: г. Москва, технопарк «Индустриальный», 408</p>
                             <p>Телефон: <a href="tel:+79990000000" class="site-footer__link">+7 (999) 000-00-00</a></p>
                             <p>Режим работы: Пн–Пт, 10:00 — 20:00</p>
                             <p>Почта: <a href="mailto:hello@mikoverr.studio" class="site-footer__link">hello@mikoverr.studio</a></p>
                             </address>
-<div class="map-box" style="margin-top: 16px;">
-    <iframe class="map-box__frame" src="https://yandex.ru/map-widget/v1/?ll=37.617635%2C55.755814&z=12"
-        title="Интерактивная карта Яндекса — mikoverr's studio" loading="lazy"></iframe>
+<div class="map-box" style="margin-top: 16px; padding: 12px;">
+    <img src="https://placehold.co/600x260/282a2c/8ab4f8?text=Yandex+Map+%7C+mikoverr%27s+studio" usemap="#studioMap"
+        width="600" height="260"
+        alt="Интерактивная схема расположения офиса студии mikoverr's studio в Москве. Содержит кликабельные зоны перехода в каталог решений и на страницу о студии. Помогает быстро перейти к выбору услуг или связаться с командой.">
+    <map name="studioMap">
+        <area shape="rect" coords="10,10,290,250" href="catalog.html"
+            alt="Перейти в каталог IT-решений mikoverr's studio">
+        <area shape="rect" coords="300,10,590,250" href="about.html"
+            alt="Перейти на страницу о студии mikoverr's studio">
+    </map>
+    <p class="section-header__desc" style="margin-top: 10px;">
+        <a href="https://yandex.ru/maps/?text=Москва" target="_blank" rel="noopener noreferrer"
+            class="site-footer__link">Открыть точку на Яндекс Картах ↗</a>
+    </p>
                         </div>
                     </article>
                 </div>
@@ -129,7 +141,7 @@
 
     <a href="#" class="button-to-top" id="btnToTop" aria-label="Наверх">↑</a>
 
-    <footer class="site-footer">
+    <footer class="site-footer" aria-label="Подвал сайта">
         <div class="site-footer__container">
             <div class="site-footer__col">
                 <a href="index.html" class="site-footer__logo"><span>MS</span> mikoverr's studio</a>
@@ -172,9 +184,10 @@
                 </address>
             </div>
         </div>
-<div class="site-footer__bottom">
-    <p>&copy; 2026 mikoverr's studio. Все права защищены.</p>
-</div>
+
+        <div class="site-footer__bottom">
+            <p>&copy; 2026 mikoverr's studio. Все права защищены.</p>
+        </div>
     </footer>
 </body>
 
