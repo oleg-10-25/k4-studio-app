@@ -1072,3 +1072,72 @@ textarea {
     font-size: 0.85rem;
     text-align: center;
 }
+
+
+/* Выравнивание кнопок в карточке каталога в один ряд */
+.product-card__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-sm);
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-md);
+}
+
+.product-card__actions,
+.product-card__footer .hero-banner__buttons {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.product-card__actions .button--small,
+.product-card__footer .hero-banner__buttons .button--small {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  min-height: 36px;
+  flex: 1 1 auto;
+}
+
+.product-card__actions .button--secondary,
+.product-card__footer .hero-banner__buttons .button--secondary {
+  flex: 0 0 38px;
+  padding: 6px 0;
+}
+
+.product-card__details {
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+}
+
+
+/* Кнопка личного кабинета с иконкой в хедере и сетка кабинета */
+.header-account-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+}
+
+.account-feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.account-feedback-list__item {
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+}

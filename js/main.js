@@ -152,3 +152,89 @@ if (btnToTop) {
 initStoreCatalogControls();
 initStoreChatWidget();
 renderStoreState();
+
+
+// Отправка заявок на Go-бэкенд (/api/feedback) при запуске через сервер
+async function sendFeedbackToGoBackend(payload) {
+    if (!window.location.protocol.startsWith('http')) {
+        return;
+    }
+    try {
+        await fetch('/api/feedback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+    } catch (err) {
+        console.warn('Go-бэкенд недоступен, работаем в локальном режиме:', err);
+    }
+}
+
+const feedbackForm = document.getElementById('feedbackForm');
+if (feedbackForm) {
+    feedbackForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!feedbackForm.checkValidity()) {
+            feedbackForm.reportValidity();
+            return;
+        }
+        const formData = new FormData(feedbackForm);
+        await sendFeedbackToGoBackend({
+            name: String(formData.get('name') || ''),
+            email: String(formData.get('email') || ''),
+            message: String(formData.get('message') || ''),
+            source: 'contacts-form'
+        });
+        feedbackForm.reset();
+        showStoreToast('Обращение отправлено!');
+    });
+}
+
+
+// Личный кабинет: сохранение профиля в localStorage и загрузка обращений с Go-бэкенда
+const profileForm = document.getElementById('profileForm');
+if (profileForm) {
+    const savedProfile = readJsonFromStorage(STORAGE_KEYS.profile, {});
+    if (savedProfile.name) profileForm.elements.name.value = savedProfile.name;
+    if (savedProfile.company) profileForm.elements.company.value = savedProfile.company;
+    if (savedProfile.email) profileForm.elements.email.value = savedProfile.email;
+    if (savedProfile.phone) profileForm.elements.phone.value = savedProfile.phone;
+
+    profileForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!profileForm.checkValidity()) {
+            profileForm.reportValidity();
+            return;
+        }
+        const data = {
+            name: profileForm.elements.name.value.trim(),
+            company: profileForm.elements.company.value.trim(),
+            email: profileForm.elements.email.value.trim(),
+            phone: profileForm.elements.phone.value.trim()
+        };
+        writeJsonToStorage(STORAGE_KEYS.profile, data);
+        showStoreToast('Профиль сохранён');
+    });
+}
+
+const accountFeedbackList = document.getElementById('accountFeedbackList');
+if (accountFeedbackList && window.location.protocol.startsWith('http')) {
+    fetch('/api/feedback')
+        .then((res) => (res.ok ? res.json() : []))
+        .then((records) => {
+            if (!Array.isArray(records) || records.length === 0) {
+                return;
+            }
+            accountFeedbackList.textContent = '';
+            const ul = document.createElement('ul');
+            ul.className = 'account-feedback-list';
+            records.forEach((rec) => {
+                const li = document.createElement('li');
+                li.className = 'account-feedback-list__item';
+                li.textContent = `#${rec.id} ${rec.name}: ${rec.message || 'Без сообщения'}`;
+                ul.append(li);
+            });
+            accountFeedbackList.append(ul);
+        })
+        .catch(() => {});
+}

@@ -244,6 +244,7 @@ function renderStoreState() {
 
     renderCompareTable();
     renderCartTable();
+    renderFavoritesTable();
 }
 
 function initStoreCatalogControls() {
@@ -330,4 +331,71 @@ function initStoreChatWidget() {
         inputEl.value = '';
         logEl.scrollTop = logEl.scrollHeight;
     });
+}
+
+
+function renderFavoritesTable() {
+    const container = document.querySelector('[data-favorites-table]');
+    if (!container) {
+        return;
+    }
+    container.textContent = '';
+
+    const selected = storeSolutions.filter((item) => favoriteIds.includes(item.id));
+    if (selected.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'section-header__desc';
+        p.textContent = 'В избранном пока нет решений. Нажмите ★ в каталоге, чтобы сохранить нужные позиции.';
+        container.append(p);
+        return;
+    }
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'table-wrapper';
+
+    const table = document.createElement('table');
+    table.className = 'data-table';
+
+    const thead = document.createElement('thead');
+    const headRow = document.createElement('tr');
+    headRow.append(
+        createCell('Решение', true),
+        createCell('Стек', true),
+        createCell('Стоимость', true),
+        createCell('Действия', true)
+    );
+    thead.append(headRow);
+
+    const tbody = document.createElement('tbody');
+    selected.forEach((item) => {
+        const tr = document.createElement('tr');
+        const actionTd = document.createElement('td');
+        actionTd.style.display = 'flex';
+        actionTd.style.gap = '8px';
+
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'button button--primary button--small';
+        addBtn.textContent = 'В корзину';
+        addBtn.addEventListener('click', () => addSolutionToCart(item));
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'button button--secondary button--small';
+        removeBtn.textContent = 'Убрать';
+        removeBtn.addEventListener('click', () => toggleFavoriteSolution(item.id));
+
+        actionTd.append(addBtn, removeBtn);
+        tr.append(
+            createCell(item.title),
+            createCell(item.stack),
+            createCell(`${item.price.toLocaleString('ru-RU')} ₽`),
+            actionTd
+        );
+        tbody.append(tr);
+    });
+
+    table.append(thead, tbody);
+    wrapper.append(table);
+    container.append(wrapper);
 }

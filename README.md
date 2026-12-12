@@ -39,3 +39,16 @@ kr4-js-shop/
 ├── lighthouse/
 ├── .gitignore
 └── README.md
+
+
+## Бэкенд на Go (`server/main.go`)
+В проект добавлен лёгкий HTTP-сервер на стандартной библиотеке Go (`net/http`), который раздаёт статику сайта и предоставляет REST API:
+- `GET /api/solutions` (поддерживает фильтр `?category=web|crm|mobile|automation`) — каталог IT-решений;
+- `POST /api/promo` — проверка промокодов `MIKOV-15` и `START-10`;
+- `GET / POST /api/feedback` — приём и просмотр заявок с формы обратной связи.
+
+### Запуск Go-сервера
+```bash
+go run ./server
+```
+После запуска сайт доступен по адресу `http://localhost:8080`.
